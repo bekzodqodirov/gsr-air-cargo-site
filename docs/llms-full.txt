@@ -1,0 +1,414 @@
+# GSR Air Cargo
+
+> GSR Air Cargo is the air-freight line of GSR Logistics (Imex services LLC), a Tashkent logistics company working with China since 2018 (400+ clients). It flies cargo from China (Yiwu warehouse, Guangzhou receiving point; flights via Guangzhou CAN or Urumqi URC) to Tashkent, Uzbekistan in about 5–10 days. Prices from $9/kg; minimum 0.5 kg; customs clearance included. Commercial and personal shipments have separate managers.
+
+## Key facts (prices updated 2026-09-08)
+- Service: air cargo China → Tashkent (Uzbekistan), door delivery in Tashkent free from 5 kg (otherwise 20,000–30,000 UZS).
+- Transit: about 5–10 days from dispatch at the China warehouse; flights several times a week; +3–5 days around Chinese New Year, 1–7 October and after 11.11.
+- Rates per kg: ordinary goods $9; serial/commercial goods (more than 3 identical units, electronics without batteries, cosmetics) $11.5; original branded goods $12; over 100 kg: individual price.
+- Chargeable weight: the greater of actual weight and volume weight (L × W × H in cm ÷ 5000); 1 m³ ≈ 200 kg; minimum 0.5 kg.
+- Included: receiving, weighing, measuring and GS-code labelling in Yiwu; consolidation and delivery to the airport; China export and Uzbekistan import clearance; delivery to the Tashkent warehouse; free storage 14 days in Yiwu and 3 days in Tashkent; tracking.
+- Extras: photo report $1 per piece, repacking $0.4/kg, inspection $1/kg, insurance 1% of declared value. Import in your own company's name: duty and 12% VAT by HS code, paid separately.
+- Not accepted by air: lithium batteries and battery devices (phones, laptops, power banks), magnets, liquids, aerosols, perfume, flammables, medicines, food, seeds, valuables, drones, radios, counterfeit goods. These can go by road cargo (15–25 days, from $110/m³, minimum 1 m³).
+- Tracking: each box gets a QR label scanned at every stage; status 24/7 in Telegram bot @GSR_GROUP_AGENT_bot.
+
+## Contacts
+- Commercial cargo (business, wholesale, imports): Telegram @DirerctorNFgroup (https://t.me/DirerctorNFgroup), phone +998 97 140 55 55
+- Personal cargo (orders for yourself and family, Taobao / 1688 / Pinduoduo): Telegram @Abduvakhabovvv (https://t.me/Abduvakhabovvv), phone +998 99 397 61 06
+- Office: Alisher Navoiy street 27, Shaykhontokhur district, Tashkent 100011 (near Alisher Navoiy metro), Mon–Sat 9:00–19:00, +998 95 018 33 33, b.e.kodirov@gmail.com
+- Parent company: GSR Logistics, https://gsrlogistics.uz/ (road cargo, rail containers, sourcing, buying from 1688/Taobao, customs)
+
+## Oʻzbekcha (uz) — https://avia.gsrlogistics.uz/
+
+GSR Air Cargo — Toshkentdagi GSR Logistics (Imex services LLC) kompaniyasining avia kargo yoʻnalishi. Xitoydan Toshkentga avia yuklarni 5–10 kunda, 9 $/kg dan olib keladi: tijorat partiyalari va shaxsiy posilkalar, 0,5 kg dan.
+
+Xitoydan Toshkentga avia kargo 5–10 kunda, 9 $/kg dan, 0,5 kg dan. Ivu va Guanchjouda qabul, bojxona narxga kiradi. Tijorat va shaxsiy yuklar uchun alohida menejer.
+
+### Narx va hisob
+Q: Avia kargo narxi qanday hisoblanadi?
+A: Kilogramm hisobida: oddiy tovar 9 $/kg, seriyali (tijorat) tovar 11,5 $/kg, brend tovar 12 $/kg. Hisob vazni haqiqiy vazn yoki hajmiy vazndan qaysi biri katta boʻlsa, oʻshanga qarab olinadi. Minimal ogʻirlik 0,5 kg. 100 kg dan ortiq yukka narx individual.
+
+Q: Hajmiy vazn nima va uni qanday kamaytirsa boʻladi?
+A: Hajmiy vazn = uzunlik × eni × balandligi (sm) ÷ 5 000. Masalan, 50×40×30 sm quti 12 kg hisoblanadi, ichidagi tovar 5 kg boʻlsa ham. Qayta qadoqlash (0,4 $/kg) hajmni odatda 30–40% gacha kamaytiradi: shu tovar 40×30×25 sm qutida 6 kg hisoblanadi.
+
+Q: Narxga nimalar kiradi?
+A: Ivu omborida qabul, tortish, oʻlchash va GS kod bilan markirovka; konsolidatsiya va aeroportgacha yetkazish; Xitoy eksport va Oʻzbekiston import rasmiylashtiruvi; Toshkent omborigacha yetkazish; Ivuda 14 kun va Toshkentda 3 kun bepul saqlash; GS kod orqali kuzatuv.
+
+Q: Qanday qoʻshimcha toʻlovlar boʻlishi mumkin?
+A: Faqat siz tanlagan xizmatlar: foto-hisobot 1 $/joy, qayta qadoqlash 0,4 $/kg, tekshiruv 1 $/kg, sugʻurta eʼlon qilingan qiymatning 1%. Toshkentda eshikkacha yetkazish 20–30 ming soʻm, 5 kg dan bepul. Oʻz firmangiz yoki YaTT nomiga rasmiy importda boj va 12% QQS TN VED kodi boʻyicha alohida toʻlanadi.
+
+### Muddat va reyslar
+Q: Xitoydan Toshkentga avia yuk necha kunda keladi?
+A: Taxminan 5–10 kunda, yuk Xitoy omboridan joʻnatilgan kundan boshlab: Ivu omborida 1–3 kun, aeroportgacha 1–2 kun, reys 1–2 kun, Toshkentda bojxona va ombor 1–3 kun.
+
+Q: Reyslar qayerdan va qanchalik tez-tez uchadi?
+A: Yuk Guanchjou (CAN) yoki Urumchi (URC) aeroportidan Toshkentga uchadi. Reyslar haftasiga bir necha marta boʻladi, yuk eng yaqin boʻsh reysga yuklanadi.
+
+Q: Bayramlarda muddat oʻzgaradimi?
+A: Ha. Xitoy Yangi yili (yanvar oxiri – fevral), 1–7 oktabr bayram haftasi va 11.11 savdo kunidan keyingi haftalarda muddat 3–5 kunga uzayishi mumkin. Xitoy Yangi yilidan taxminan 7–10 kun oldin avia qabul toʻxtaydi, shuning uchun yukni oldindan rejalashtiring.
+
+### Bojxona va hujjatlar
+Q: Bojxona rasmiylashtiruvi narxga kiradimi?
+A: Ha. Xitoy eksport va Oʻzbekiston import rasmiylashtiruvi kompaniya hujjatlari bilan kilogramm narxiga kiradi. Yukni oʻz firmangiz yoki YaTT nomiga rasmiy import qilsangiz, boj va 12% QQS TN VED kodi boʻyicha alohida toʻlanadi; summani oldindan hisoblab beramiz. «Bojsiz» degan vaʼda bermaymiz.
+
+Q: Jismoniy shaxsga qanday hujjat kerak?
+A: Alohida bojxona hujjati kerak emas. Tovar nomi, soni va qiymati toʻgʻri koʻrsatilishi kifoya. Bir xil tovar 3 donadan oshsa, yuk seriyali (tijorat) hisoblanadi.
+
+Q: Oʻz firmam nomiga import uchun qanday hujjatlar kerak?
+A: E-Contract (EEISVO) tizimida roʻyxatdan oʻtgan tashqi savdo shartnomasi, invoys va qadoqlash roʻyxati (packing list), aviayuk xati (AWB) va kelib chiqish sertifikati, har bir tovar uchun 10 xonali TN VED kodi, tovar turiga qarab muvofiqlik sertifikati yoki SES xulosasi. Bu holda biz ekspeditor va deklarant sifatida ishlaymiz.
+
+### Yuk turlari
+Q: Telefon, noutbuk yoki powerbankni avia orqali olib kelsa boʻladimi?
+A: Yoʻq. Litiy batareyali qurilmalar samolyotga olinmaydi. Ular avto kargo bilan 15–25 kunda keladi, lekin avto kargo kamida 1 m³ dan qabul qiladi: undan kichik batareyali yukni joʻnatib boʻlmaydi.
+
+Q: Kosmetika va atir-upa olib kelsa boʻladimi?
+A: Quruq kosmetika (pudra, soya, qalam) avia bilan ketadi, seriyali tarifda 11,5 $/kg. Atir, suyuq kosmetika va lak avia bilan olinmaydi.
+
+Q: Brend tovar olib kelsa boʻladimi?
+A: Original brend tovar, qutisi va yorligʻi bilan, 12 $/kg. Toifani omborda qabul paytida aniqlaymiz. Nusxalar (kontrafakt) qabul qilinmaydi.
+
+### Toʻlov, olish va yetkazish
+Q: Qachon va qanday toʻlayman?
+A: Narx har reys uchun aniqlanadi: yakuniy summa yuk Ivu omborida tortilgandan keyin maʼlum boʻladi. Toʻlovni Toshkentda, yukni olishda yoki yetkazishdan oldin yakunlaysiz.
+
+Q: Yukni qayerdan olaman?
+A: Toshkentdagi ombor yoki ofisimizdan (Alisher Navoiy koʻchasi 27, metro yonida) olib ketasiz yoki eshikkacha yetkazamiz: 5 kg dan bepul, kichikroq yuk 20–30 ming soʻm. Toshkentda 3 kun bepul saqlanadi. Viloyatlarga yetkazish alohida kelishiladi.
+
+Q: Xitoydagi sotuvchi yukni qayerga yuborishi kerak?
+A: Asosiy qabul nuqtasi Ivu ombori; Guanchjouda ham qabul manzili bor, reyslarimizning bir qismi shu shahar aeroportidan uchadi. Qaysi biriga yuborishni menejer aytadi va shaxsiy GS kodingizni beradi. Sotuvchi yukni Xitoy ichki pochtasi bilan joʻnatadi, odatda 1–3 kunda yetadi.
+
+### Kuzatuv va xavfsizlik
+Q: Yukimni qanday kuzataman?
+A: Xitoydagi qabul punktida har bir qutiga QR kod yopishtiriladi va har bosqichda skanerlanadi. Holatni Telegram bot @GSR_GROUP_AGENT_bot da 24/7 koʻrasiz: Xitoyda qabul, konsolidatsiya, yoʻlda, bojxona, Toshkentda, yetkazildi. Botga telefon raqamingiz yoki menejer havolasi orqali ulanasiz.
+
+Q: Yuk yoʻqolsa yoki shikastlansa nima boʻladi?
+A: Ivu omborida har bir joy tortiladi, oʻlchanadi va foto-hisobot yuboriladi, shuning uchun nima qabul qilingani hujjatlashtiriladi. Qimmat yuklar uchun sugʻurta qiling: eʼlon qilingan qiymatning 1%.
+
+### Menejerlar
+Q: Tijorat yuki va shaxsiy yuk farqi nimada?
+A: Tijorat yuki sotish yoki biznes uchun olib kelinadigan partiya: odatda seriyali tovar (3 donadan ortiq bir xil), rasmiy hujjatlar va individual narx kerak boʻladi. Shaxsiy yuk oʻzingiz va oilangiz uchun buyurtmalar, 0,5 kg dan. Ularni alohida menejerlar olib boradi.
+
+Q: Kimga yozishim kerak?
+A: Tijorat yuklari: Telegram @DirerctorNFgroup, telefon +998 97 140 55 55. Shaxsiy ehtiyoj yuklari: Telegram @Abduvakhabovvv, telefon +998 99 397 61 06. Umumiy ofis: +998 95 018 33 33, Du–Sha 9:00–19:00.
+
+### Tijorat yuklari — https://avia.gsrlogistics.uz/tijorat-yuklari/
+Q: 100 kg dan katta partiyaga narx qancha?
+A: 100 kg dan ortiq yuk uchun narx individual: tovar turi, hajmi va joʻnatmalar muntazamligiga qarab tijorat menejeri hisoblab beradi. Telegram @DirerctorNFgroup yoki +998 97 140 55 55.
+
+Q: Seriyali tovar deganda nima tushuniladi?
+A: Bir xil tovarning 3 donadan ortigʻi, batareyasiz elektronika va quruq kosmetika seriyali (tijorat) tarifda hisoblanadi: 11,5 $/kg. Original brend tovarlar 12 $/kg.
+
+Q: Firmamiz nomiga rasmiy hujjatlar bilan olib kelsa boʻladimi?
+A: Ha, biz ekspeditor va deklarant sifatida ishlaymiz. Kerak boʻladi: E-Contract (EEISVO) tizimida roʻyxatdan oʻtgan shartnoma, invoys va packing list, AWB va kelib chiqish sertifikati, har bir tovar uchun 10 xonali TN VED kodi, tovar turiga qarab muvofiqlik sertifikati yoki SES xulosasi. Boj va 12% QQS alohida toʻlanadi, summani oldindan hisoblab beramiz.
+
+Q: Elektronikani avia bilan olib kelsa boʻladimi?
+A: Batareyasiz elektronika (kabel, adapter, gʻilof, aksessuarlar) mumkin, seriyali tarifda. Litiy batareyali tovarlar (telefon, noutbuk, powerbank, Bluetooth quloqchin) avia bilan olinmaydi; ular avto kargo bilan 15–25 kunda keladi, kamida 1 m³ partiyada.
+
+Q: Har hafta muntazam joʻnatsa boʻladimi?
+A: Ha. Reyslar haftasiga bir necha marta uchadi, yuk eng yaqin reysga yuklanadi. Muntazam mijozlar Ivu omborida yigʻish va joʻnatish jadvalini menejer bilan kelishib oladi.
+
+Q: Yetkazib beruvchiga qanday toʻlayman?
+A: Yuanda toʻlov kerak boʻlsa, GSR Logistics xarid xizmati sotuvchiga oʻzi toʻlaydi: komissiya buyurtma summasidan 3% dan, buyurtma hajmi 1 m³ dan. Zavod buyurtmalarida toʻlovni bosqichma-bosqich qilishni taklif qilamiz, masalan 30% oldindan va 70% tekshiruvdan keyin. Avia bilan joʻnatish shartlarini menejer aytadi.
+
+### Shaxsiy yuklar — https://avia.gsrlogistics.uz/shaxsiy-yuklar/
+Q: Bitta kichik narsani ham olib kelasizmi?
+A: Ha, 0,5 kg dan qabul qilamiz. 0,5 kg dan yengil posilka 0,5 kg sifatida hisoblanadi: oddiy tovar uchun 4,5 $.
+
+Q: Taobao yoki Pinduoduoda manzilni qanday yozaman?
+A: Menejer sizga Ivu omborining xitoycha manzili, qabul qiluvchi telefoni va shaxsiy GS kodingizni beradi. Manzilni oʻzgartirmasdan koʻchirasiz, qabul qiluvchi ismi yoniga GS kodni yozasiz: shu bilan posilka sizniki ekani aniqlanadi.
+
+Q: Telefon yoki noutbuk buyurtma qilsam boʻladimi?
+A: Avia orqali yoʻq: litiy batareyali qurilmalar samolyotga olinmaydi. Avto kargo esa kamida 1 m³ dan qabul qiladi, shuning uchun bitta telefon yoki noutbukni alohida joʻnatib boʻlmaydi.
+
+Q: Posilka yoʻqolsa yoki shikastlansa nima boʻladi?
+A: Ivu omborida har bir joy tortiladi, oʻlchanadi va foto-hisobot yuboriladi, shuning uchun nima qabul qilingani hujjatlashtiriladi. Qimmat buyumlar uchun sugʻurta: eʼlon qilingan qiymatning 1%.
+
+Q: Viloyatga yetkazasizmi?
+A: Toshkent boʻylab eshikkacha yetkazamiz, 5 kg dan bepul. Viloyatlarga yetkazish alohida kelishiladi: menejerga shahringizni yozing.
+
+Q: Shaxsiy yuk uchun hujjat kerakmi?
+A: Alohida bojxona hujjati kerak emas. Tovar nomi, soni va qiymati toʻgʻri koʻrsatilishi kifoya. Bir xil tovar 3 donadan oshsa, u seriyali (tijorat) yuk hisoblanadi.
+
+### Taqiqlangan yuklar — https://avia.gsrlogistics.uz/taqiqlangan-yuklar/
+Q: Zaryadlovchi adapter va kabelni yuborsa boʻladimi?
+A: Ha, ichida batareya boʻlmasa mumkin. Ular batareyasiz elektronika sifatida seriyali tarifda hisoblanadi: 11,5 $/kg.
+
+Q: Quruq kosmetika (pudra, soya, ruj) mumkinmi?
+A: Ha, quruq kosmetika avia bilan ketadi, seriyali tarifda 11,5 $/kg. Suyuq kosmetika, lak va atir mumkin emas.
+
+Q: Taqiqlangan tovar omborga kelib qolsa nima boʻladi?
+A: Ivu omboridagi tekshiruvda aniqlanadi va samolyotga yuklanmaydi. Menejer siz bilan bogʻlanib, muqobil yoʻlni taklif qiladi, masalan avto kargo.
+
+Q: Brend tovar olib kelsa boʻladimi?
+A: Original brend tovar, qutisi va yorligʻi bilan, mumkin: 12 $/kg. Toifani omborda qabul paytida aniqlaymiz. Nusxalar (kontrafakt) qabul qilinmaydi.
+
+## Русский (ru) — https://avia.gsrlogistics.uz/ru/
+
+GSR Air Cargo — авиа направление ташкентской компании GSR Logistics (Imex services LLC). Доставляет грузы из Китая в Ташкент самолётом за 5–10 дней, от 9 $/кг: коммерческие партии и личные посылки, от 0,5 кг.
+
+Авиадоставка грузов из Китая в Ташкент за 5–10 дней, от 9 $/кг, от 0,5 кг. Приём в Иу и Гуанчжоу, таможня включена. Отдельные менеджеры для коммерческих грузов и личных посылок.
+
+### Цена и расчёт
+Q: Как рассчитывается стоимость авиакарго?
+A: По килограммам: обычный товар 9 $/кг, серийный (коммерческий) товар 11,5 $/кг, брендовый товар 12 $/кг. Расчётный вес — фактический или объёмный, что больше. Минимальный вес 0,5 кг. Для груза больше 100 кг цена индивидуальная.
+
+Q: Что такое объёмный вес и как его уменьшить?
+A: Объёмный вес = длина × ширина × высота (см) ÷ 5 000. Например, коробка 50×40×30 см считается как 12 кг, даже если внутри 5 кг товара. Переупаковка (0,4 $/кг) обычно уменьшает объём на 30–40%: тот же товар в коробке 40×30×25 см считается как 6 кг.
+
+Q: Что входит в цену?
+A: Приём, взвешивание, замер и маркировка GS-кодом на складе в Иу; консолидация и доставка в аэропорт; экспортное оформление в Китае и импортное в Узбекистане; доставка до склада в Ташкенте; бесплатное хранение 14 дней в Иу и 3 дня в Ташкенте; отслеживание по GS-коду.
+
+Q: Какие могут быть дополнительные платежи?
+A: Только за выбранные вами услуги: фотоотчёт 1 $/место, переупаковка 0,4 $/кг, проверка товара 1 $/кг, страховка 1% от объявленной стоимости. Доставка до двери по Ташкенту 20–30 тыс. сум, от 5 кг бесплатно. При официальном импорте на свою фирму или ИП пошлина и НДС 12% оплачиваются отдельно по коду ТН ВЭД.
+
+### Сроки и рейсы
+Q: Сколько дней идёт авиагруз из Китая в Ташкент?
+A: Около 5–10 дней со дня отправки со склада в Китае: склад в Иу 1–3 дня, доставка в аэропорт 1–2 дня, рейс 1–2 дня, таможня и склад в Ташкенте 1–3 дня.
+
+Q: Откуда и как часто летают рейсы?
+A: Груз летит в Ташкент из аэропорта Гуанчжоу (CAN) или Урумчи (URC). Рейсы несколько раз в неделю, груз ставится на ближайший.
+
+Q: Меняются ли сроки в праздники?
+A: Да. Во время китайского Нового года (конец января – февраль), праздничной недели 1–7 октября и после распродажи 11.11 срок может увеличиться на 3–5 дней. Приём на авиа останавливается примерно за 7–10 дней до китайского Нового года, поэтому планируйте отправку заранее.
+
+### Таможня и документы
+Q: Входит ли таможенное оформление в цену?
+A: Да. Экспортное оформление в Китае и импортное в Узбекистане по документам компании входят в цену за килограмм. Если вы официально импортируете груз на свою фирму или ИП, пошлина и НДС 12% оплачиваются отдельно по коду ТН ВЭД; сумму рассчитаем заранее. «Без пошлин» не обещаем.
+
+Q: Какие документы нужны физическому лицу?
+A: Отдельные таможенные документы не нужны. Достаточно правильно указать название, количество и стоимость товара. Если одинакового товара больше 3 штук, груз считается серийным (коммерческим).
+
+Q: Какие документы нужны для импорта на свою фирму?
+A: Внешнеторговый договор, зарегистрированный в системе E-Contract (ЕЭИСВО), инвойс и упаковочный лист (packing list), авианакладная (AWB) и сертификат происхождения, 10-значный код ТН ВЭД для каждого товара, в зависимости от товара сертификат соответствия или заключение СЭС. В этом случае мы работаем как экспедитор и декларант.
+
+### Виды грузов
+Q: Можно ли привезти самолётом телефон, ноутбук или пауэрбанк?
+A: Нет. Устройства с литиевыми батареями на борт не принимаются. Они едут авто карго 15–25 дней, но авто карго принимает от 1 м³: груз с батареями меньшего объёма отправить нельзя.
+
+Q: Можно ли привезти косметику и парфюм?
+A: Сухая косметика (пудра, тени, карандаши) летит авиа по серийному тарифу 11,5 $/кг. Духи, жидкая косметика и лак авиа не принимаются.
+
+Q: Можно ли привезти брендовый товар?
+A: Оригинальный брендовый товар в коробке и с бирками — 12 $/кг. Категорию определяем при приёме на складе. Копии (контрафакт) не принимаются.
+
+### Оплата, получение и доставка
+Q: Когда и как я плачу?
+A: Цена уточняется под каждый рейс: итоговая сумма известна после взвешивания груза на складе в Иу. Оплату вы завершаете в Ташкенте, при получении или перед доставкой.
+
+Q: Где я получаю груз?
+A: Забираете со склада или из нашего офиса в Ташкенте (улица Алишера Навои, 27, рядом с метро), или мы доставляем до двери: от 5 кг бесплатно, меньший груз 20–30 тыс. сум. В Ташкенте 3 дня бесплатного хранения. Доставка в регионы обсуждается отдельно.
+
+Q: Куда китайский продавец должен отправить груз?
+A: Основной пункт приёма — склад в Иу; в Гуанчжоу тоже есть адрес приёма, часть наших рейсов вылетает из аэропорта этого города. Куда отправлять, скажет менеджер и выдаст ваш личный GS-код. Продавец отправляет груз внутренней почтой Китая, обычно за 1–3 дня.
+
+### Отслеживание и безопасность
+Q: Как отследить мой груз?
+A: На пункте приёма в Китае на каждую коробку клеят QR-код, его сканируют на каждом этапе. Статус видно 24/7 в Telegram-боте @GSR_GROUP_AGENT_bot: принят в Китае, консолидация, в пути, таможня, в Ташкенте, доставлен. К боту подключаетесь по номеру телефона или по ссылке от менеджера.
+
+Q: Что будет, если груз потеряется или повредится?
+A: На складе в Иу каждое место взвешивают, измеряют и отправляют фотоотчёт, поэтому всё принятое документируется. Для дорогих грузов оформите страховку: 1% от объявленной стоимости.
+
+### Менеджеры
+Q: Чем коммерческий груз отличается от личного?
+A: Коммерческий груз — партия для продажи или бизнеса: обычно серийный товар (больше 3 одинаковых единиц), нужны официальные документы и индивидуальная цена. Личный груз — заказы для себя и семьи, от 0,5 кг. Их ведут разные менеджеры.
+
+Q: Кому мне писать?
+A: Коммерческие грузы: Telegram @DirerctorNFgroup, телефон +998 97 140 55 55. Личные посылки: Telegram @Abduvakhabovvv, телефон +998 99 397 61 06. Общий офис: +998 95 018 33 33, Пн–Сб 9:00–19:00.
+
+### Коммерческие грузы — https://avia.gsrlogistics.uz/ru/kommercheskie-gruzy/
+Q: Сколько стоит партия больше 100 кг?
+A: Для груза больше 100 кг цена индивидуальная: менеджер по коммерческим грузам рассчитает её по типу товара, объёму и регулярности отправок. Telegram @DirerctorNFgroup или +998 97 140 55 55.
+
+Q: Что считается серийным товаром?
+A: Больше 3 единиц одного товара, электроника без батарей и косметика считаются по серийному (коммерческому) тарифу: 11,5 $/кг. Оригинальные брендовые товары — 12 $/кг.
+
+Q: Можно ли привезти груз на нашу фирму с официальными документами?
+A: Да, мы работаем как экспедитор и декларант. Потребуются: договор, зарегистрированный в E-Contract (ЕЭИСВО), инвойс и packing list, AWB и сертификат происхождения, 10-значный код ТН ВЭД для каждого товара, в зависимости от товара сертификат соответствия или заключение СЭС. Пошлина и НДС 12% оплачиваются отдельно, сумму рассчитаем заранее.
+
+Q: Можно ли везти электронику самолётом?
+A: Электронику без батарей (кабели, адаптеры, чехлы, аксессуары) можно, по серийному тарифу. Товары с литиевыми батареями (телефоны, ноутбуки, пауэрбанки, Bluetooth-наушники) авиа не принимаются; они едут авто карго 15–25 дней, партией от 1 м³.
+
+Q: Можно ли отправлять регулярно, каждую неделю?
+A: Да. Рейсы летают несколько раз в неделю, груз ставится на ближайший. Постоянные клиенты согласовывают с менеджером график сбора и отправки на складе в Иу.
+
+Q: Как оплатить поставщику?
+A: Если нужна оплата в юанях, служба выкупа GSR Logistics сама платит продавцу: комиссия от 3% от суммы заказа, объём заказа от 1 м³. По заказам на фабриках предлагаем поэтапную оплату, например 30% заранее и 70% после проверки. Условия отправки авиа уточнит менеджер.
+
+### Личные посылки — https://avia.gsrlogistics.uz/ru/lichnye-posylki/
+Q: Привезёте даже одну маленькую вещь?
+A: Да, принимаем от 0,5 кг. Посылка легче 0,5 кг считается как 0,5 кг: для обычного товара 4,5 $.
+
+Q: Как указать адрес на Taobao или Pinduoduo?
+A: Менеджер даст вам китайский адрес склада в Иу, телефон получателя и ваш личный GS-код. Адрес копируете без изменений, а GS-код пишете рядом с именем получателя: так мы узнаем, что посылка ваша.
+
+Q: Можно заказать телефон или ноутбук?
+A: Самолётом нельзя: устройства с литиевыми батареями на борт не принимаются. А авто карго принимает от 1 м³, поэтому один телефон или ноутбук отдельно отправить нельзя.
+
+Q: Что будет, если посылка потеряется или повредится?
+A: На складе в Иу каждое место взвешивают, измеряют и отправляют фотоотчёт, поэтому всё принятое документируется. Для дорогих вещей есть страховка: 1% от объявленной стоимости.
+
+Q: Доставляете в регионы?
+A: По Ташкенту доставляем до двери, от 5 кг бесплатно. Доставка в регионы обсуждается отдельно: напишите менеджеру ваш город.
+
+Q: Нужны ли документы для личной посылки?
+A: Отдельные таможенные документы не нужны. Достаточно правильно указать название, количество и стоимость товара. Если одинакового товара больше 3 штук, это серийный (коммерческий) груз.
+
+### Запрещённые грузы — https://avia.gsrlogistics.uz/ru/zapreshchennye-gruzy/
+Q: Можно ли отправить зарядный адаптер и кабель?
+A: Да, если внутри нет батареи. Они считаются электроникой без батарей по серийному тарифу: 11,5 $/кг.
+
+Q: Можно ли сухую косметику (пудру, тени, помаду)?
+A: Да, сухая косметика летит авиа по серийному тарифу 11,5 $/кг. Жидкая косметика, лак и духи — нет.
+
+Q: Что будет, если запрещённый товар придёт на склад?
+A: Его выявят при проверке на складе в Иу и не погрузят в самолёт. Менеджер свяжется с вами и предложит альтернативу, например авто карго.
+
+Q: Можно ли привезти брендовый товар?
+A: Оригинальный брендовый товар в коробке и с бирками можно: 12 $/кг. Категорию определяем при приёме на складе. Копии (контрафакт) не принимаются.
+
+## English (en) — https://avia.gsrlogistics.uz/en/
+
+GSR Air Cargo is the air freight line of GSR Logistics (Imex services LLC), a logistics company based in Tashkent. It flies cargo from China to Tashkent in 5–10 days from $9/kg: commercial shipments and personal parcels from 0.5 kg.
+
+Air freight from China to Tashkent, Uzbekistan in 5–10 days from $9/kg, minimum 0.5 kg. Receiving in Yiwu and Guangzhou, customs clearance included. Separate managers for commercial and personal cargo.
+
+### Price and calculation
+Q: How is air cargo priced?
+A: By the kilogram: ordinary goods $9/kg, serial (commercial) goods $11.5/kg, original branded goods $12/kg. The chargeable weight is the greater of actual and volume weight, with a minimum of 0.5 kg. Over 100 kg the price is individual.
+
+Q: What is volume weight and how can I reduce it?
+A: Volume weight = length × width × height (cm) ÷ 5,000. A 50×40×30 cm box counts as 12 kg even if the goods inside weigh 5 kg. Repacking ($0.4/kg) usually cuts the volume by 30–40%: the same goods in a 40×30×25 cm box count as 6 kg.
+
+Q: What is included in the price?
+A: Receiving, weighing, measuring and GS-code labelling at the Yiwu warehouse; consolidation and delivery to the airport; export clearance in China and import clearance in Uzbekistan; delivery to the Tashkent warehouse; free storage for 14 days in Yiwu and 3 days in Tashkent; tracking by GS code.
+
+Q: Are there any extra charges?
+A: Only for the services you choose: photo report $1 per piece, repacking $0.4/kg, inspection $1/kg, insurance 1% of the declared value. Door delivery in Tashkent costs 20,000–30,000 UZS and is free from 5 kg. If you import officially in the name of your own company or as an individual entrepreneur, duty and 12% VAT are paid separately according to the HS code.
+
+### Transit times and flights
+Q: How many days does air cargo take from China to Tashkent?
+A: About 5–10 days from dispatch at the warehouse in China: Yiwu warehouse 1–3 days, delivery to the airport 1–2 days, flight 1–2 days, customs and the Tashkent warehouse 1–3 days.
+
+Q: Where do the flights depart from, and how often?
+A: Cargo flies to Tashkent from Guangzhou (CAN) or Urumqi (URC) airport. There are several flights a week, and your cargo goes on the nearest one.
+
+Q: Do holidays affect transit times?
+A: Yes. Around Chinese New Year (late January to February), the 1–7 October holiday week and after the 11.11 sale, transit can take 3–5 days longer. Air cargo intake stops about 7–10 days before Chinese New Year, so plan ahead.
+
+### Customs and documents
+Q: Is customs clearance included in the price?
+A: Yes. Export clearance in China and import clearance in Uzbekistan under the company's documents are included in the per-kg price. If you officially import the goods in the name of your company or as an individual entrepreneur, duty and 12% VAT are paid separately by HS code; we calculate the amount in advance. We do not promise “duty-free”.
+
+Q: What documents does a private person need?
+A: No separate customs documents. You only need to state the name, quantity and value of the goods correctly. More than 3 identical items count as serial (commercial) goods.
+
+Q: What documents do I need to import in my company's name?
+A: A foreign trade contract registered in the E-Contract system (EEISVO), an invoice and packing list, an air waybill (AWB) and certificate of origin, a 10-digit HS code for each product and, depending on the goods, a certificate of conformity or a sanitary (SES) certificate. In this case we act as forwarder and customs declarant.
+
+### Types of goods
+Q: Can I ship a phone, laptop or power bank by air?
+A: No. Devices with lithium batteries are not accepted on board. They go by road cargo in 15–25 days, but road cargo starts from 1 m³, so a smaller shipment with batteries cannot be sent.
+
+Q: Can I ship cosmetics and perfume?
+A: Dry cosmetics (powder, eyeshadow, pencils) fly at the serial rate of $11.5/kg. Perfume, liquid cosmetics and nail polish are not accepted by air.
+
+Q: Can I ship branded goods?
+A: Original branded goods, boxed and with tags, cost $12/kg. The category is set when the goods are received at the warehouse. Counterfeits are not accepted.
+
+### Payment, collection and delivery
+Q: When and how do I pay?
+A: The price is confirmed for each flight: the final amount is known after weighing at the Yiwu warehouse. You complete payment in Tashkent, when you collect the cargo or before delivery.
+
+Q: Where do I collect my cargo?
+A: From the warehouse or our office in Tashkent (27 Alisher Navoiy Street, next to the metro), or we deliver to your door: free from 5 kg, smaller parcels 20,000–30,000 UZS. Storage in Tashkent is free for 3 days. Delivery to other regions is arranged separately.
+
+Q: Where should a Chinese seller send the goods?
+A: The main receiving point is the Yiwu warehouse; there is also a receiving address in Guangzhou, and some of our flights depart from that city's airport. Your manager tells you where to send the goods and gives you a personal GS code. The seller ships by Chinese domestic courier, usually in 1–3 days.
+
+### Tracking and safety
+Q: How do I track my cargo?
+A: At the receiving point in China each box gets a QR label that is scanned at every stage. The status is visible 24/7 in the Telegram bot @GSR_GROUP_AGENT_bot: received in China, consolidation, in transit, customs, in Tashkent, delivered. You connect to the bot with your phone number or a link from your manager.
+
+Q: What if my cargo is lost or damaged?
+A: At the Yiwu warehouse every piece is weighed and measured and a photo report is sent, so everything received is documented. For valuable goods, take insurance: 1% of the declared value.
+
+### Managers
+Q: What is the difference between commercial and personal cargo?
+A: Commercial cargo is a shipment for resale or business: usually serial goods (more than 3 identical units), official documents and an individual price. Personal cargo is orders for yourself and your family, from 0.5 kg. Each has its own manager.
+
+Q: Who should I contact?
+A: Commercial cargo: Telegram @DirerctorNFgroup, phone +998 97 140 55 55. Personal shipments: Telegram @Abduvakhabovvv, phone +998 99 397 61 06. Office: +998 95 018 33 33, Mon–Sat 9:00–19:00 (Tashkent time).
+
+## 简体中文 (zh-Hans) — https://avia.gsrlogistics.uz/zh/
+
+GSR Air Cargo 是塔什干物流公司 GSR Logistics （Imex services LLC）的空运业务。从中国空运货物到塔什干，5–10 天，9 美元/公斤起：商业货物和个人包裹，0.5 公斤起收。
+
+从中国空运到乌兹别克斯坦塔什干：5–10 天，普通货物 9 美元/公斤起，0.5 公斤起收。义乌、广州收货，含中国出口报关和乌兹别克斯坦进口清关。商业货物和个人包裹分别由专属经理负责。
+
+### 价格和计费
+Q: 空运费怎么计算？
+A: 按公斤计费：普通货物 9 美元/公斤，批量（商业）货物 11.5 美元/公斤，正品品牌货 12 美元/公斤。计费重量取实际重量和体积重量中较大者，最低 0.5 公斤。100 公斤以上单独报价。
+
+Q: 什么是体积重量？怎样降低？
+A: 体积重量 = 长 × 宽 × 高（厘米）÷ 5000。例如 50×40×30 厘米的箱子按 12 公斤计费，即使里面只有 5 公斤货。重新打包（0.4 美元/公斤）通常能减少 30–40% 体积：同样的货装进 40×30×25 厘米的箱子，按 6 公斤计费。
+
+Q: 价格包含哪些服务？
+A: 义乌仓库收货、称重、量尺寸并贴 GS 编码标签；集货并送往机场；中国出口报关和乌兹别克斯坦进口清关；运到塔什干仓库；义乌免费仓储 14 天、塔什干 3 天；按 GS 编码追踪。
+
+Q: 会有额外费用吗？
+A: 只收取您选择的服务费用：拍照 1 美元/件，重新打包 0.4 美元/公斤，验货 1 美元/公斤，保险为申报价值的 1%。塔什干送货上门 2–3 万苏姆，5 公斤以上免费。如果以自己公司或个体户名义正式进口，关税和 12% 增值税按海关编码另行支付。
+
+### 时效和航班
+Q: 从中国空运到塔什干要几天？
+A: 从货物离开中国仓库算起约 5–10 天：义乌仓库 1–3 天，运往机场 1–2 天，航班 1–2 天，塔什干清关和仓库 1–3 天。
+
+Q: 航班从哪里起飞？多久一班？
+A: 货物从广州（CAN）或乌鲁木齐（URC）机场飞往塔什干。每周有多个航班，货物安排最近的一班。
+
+Q: 节假日会影响时效吗？
+A: 会。春节（1 月底至 2 月）、10 月 1–7 日国庆假期和双十一之后，时效可能延长 3–5 天。春节前约 7–10 天停止接收空运货物，请提前安排。
+
+### 清关和文件
+Q: 价格包含清关吗？
+A: 包含。按公司文件办理的中国出口报关和乌兹别克斯坦进口清关已包含在每公斤价格中。如果以您自己的公司或个体户名义正式进口，关税和 12% 增值税按海关编码另行支付，我们会提前算好金额。我们不承诺“免税”。
+
+Q: 个人需要什么文件？
+A: 不需要单独的报关文件，只需如实提供商品名称、数量和价值。同款超过 3 件按批量（商业）货物计算。
+
+Q: 以公司名义进口需要哪些文件？
+A: 在乌兹别克斯坦 E-Contract（EEISVO）系统登记的外贸合同；发票和装箱单（packing list）；航空运单（AWB）和原产地证；每种商品的 10 位海关编码；根据商品不同，还需要合格证书或卫生（SES）证明。此时我们作为货运代理和报关员办理。
+
+### 货物类型
+Q: 手机、笔记本电脑、充电宝可以空运吗？
+A: 不可以。带锂电池的设备不能上飞机。这类货物可以走陆运，15–25 天，但陆运 1 立方米起收，体积更小的带电货物无法发运。
+
+Q: 化妆品和香水可以空运吗？
+A: 干性化妆品（粉饼、眼影、眉笔）可以空运，按批量货 11.5 美元/公斤计费。香水、液体化妆品和指甲油不能空运。
+
+Q: 品牌货可以运吗？
+A: 带包装盒和吊牌的正品品牌货可以，12 美元/公斤。类别在仓库收货时确定。仿牌货不收。
+
+### 付款、提货和配送
+Q: 什么时候付款？怎么付？
+A: 每个航班的价格单独确认：最终金额在义乌仓库称重后确定。您在塔什干提货时或送货前完成付款。
+
+Q: 在哪里提货？
+A: 在塔什干的仓库或我们的办公室（Alisher Navoiy 街 27 号，紧邻地铁站）自提，或由我们送货上门：5 公斤以上免费，更轻的货物 2–3 万苏姆。塔什干免费仓储 3 天。送往其他地区另行商议。
+
+Q: 中国卖家应该把货发到哪里？
+A: 主要收货点是义乌仓库；广州也有收货地址，我们的部分航班从广州机场起飞。具体发到哪里由经理告知，同时会给客户一个个人 GS 编码。卖家用国内快递发货，通常 1–3 天到仓，每个箱子上都要写清 GS 编码。
+
+### 追踪和安全
+Q: 怎么追踪我的货物？
+A: 在中国收货点，每个箱子都会贴上二维码，每个环节都会扫码。您可以在 Telegram 机器人 @GSR_GROUP_AGENT_bot 中 24 小时查看状态：中国已收货、集货、运输中、清关、已到塔什干、已送达。用手机号或经理发来的链接绑定机器人。
+
+Q: 货物丢失或损坏怎么办？
+A: 在义乌仓库，每件货物都会称重、量尺寸并拍照，所有收到的货物都有记录。贵重货物请购买保险：申报价值的 1%。
+
+### 经理
+Q: 商业货物和个人包裹有什么区别？
+A: 商业货物是用于销售或生意的整批货：通常是批量货（同款超过 3 件），需要正式文件和单独报价。个人包裹是给自己和家人的订单，0.5 公斤起收。两者由不同的经理负责。
+
+Q: 我应该联系谁？
+A: 商业货物：Telegram @DirerctorNFgroup，电话 +998 97 140 55 55。个人包裹：Telegram @Abduvakhabovvv，电话 +998 99 397 61 06。办公室：+998 95 018 33 33，周一至周六 9:00–19:00（塔什干时间）。
+

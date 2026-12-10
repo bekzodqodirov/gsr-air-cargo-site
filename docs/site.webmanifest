@@ -1,0 +1,29 @@
+{
+ "name": "GSR Air Cargo",
+ "short_name": "GSR Avia",
+ "lang": "uz",
+ "description": "Air cargo from China to Tashkent: 5–10 days, from $9/kg",
+ "start_url": "/",
+ "scope": "/",
+ "display": "browser",
+ "background_color": "#ffffff",
+ "theme_color": "#a80a0d",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

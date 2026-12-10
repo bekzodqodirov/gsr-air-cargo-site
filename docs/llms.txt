@@ -1,0 +1,49 @@
+# GSR Air Cargo
+
+> GSR Air Cargo is the air-freight line of GSR Logistics (Imex services LLC), a Tashkent logistics company working with China since 2018 (400+ clients). It flies cargo from China (Yiwu warehouse, Guangzhou receiving point; flights via Guangzhou CAN or Urumqi URC) to Tashkent, Uzbekistan in about 5–10 days. Prices from $9/kg; minimum 0.5 kg; customs clearance included. Commercial and personal shipments have separate managers.
+
+## Key facts (prices updated 2026-09-08)
+- Service: air cargo China → Tashkent (Uzbekistan), door delivery in Tashkent free from 5 kg (otherwise 20,000–30,000 UZS).
+- Transit: about 5–10 days from dispatch at the China warehouse; flights several times a week; +3–5 days around Chinese New Year, 1–7 October and after 11.11.
+- Rates per kg: ordinary goods $9; serial/commercial goods (more than 3 identical units, electronics without batteries, cosmetics) $11.5; original branded goods $12; over 100 kg: individual price.
+- Chargeable weight: the greater of actual weight and volume weight (L × W × H in cm ÷ 5000); 1 m³ ≈ 200 kg; minimum 0.5 kg.
+- Included: receiving, weighing, measuring and GS-code labelling in Yiwu; consolidation and delivery to the airport; China export and Uzbekistan import clearance; delivery to the Tashkent warehouse; free storage 14 days in Yiwu and 3 days in Tashkent; tracking.
+- Extras: photo report $1 per piece, repacking $0.4/kg, inspection $1/kg, insurance 1% of declared value. Import in your own company's name: duty and 12% VAT by HS code, paid separately.
+- Not accepted by air: lithium batteries and battery devices (phones, laptops, power banks), magnets, liquids, aerosols, perfume, flammables, medicines, food, seeds, valuables, drones, radios, counterfeit goods. These can go by road cargo (15–25 days, from $110/m³, minimum 1 m³).
+- Tracking: each box gets a QR label scanned at every stage; status 24/7 in Telegram bot @GSR_GROUP_AGENT_bot.
+
+## Contacts
+- Commercial cargo (business, wholesale, imports): Telegram @DirerctorNFgroup (https://t.me/DirerctorNFgroup), phone +998 97 140 55 55
+- Personal cargo (orders for yourself and family, Taobao / 1688 / Pinduoduo): Telegram @Abduvakhabovvv (https://t.me/Abduvakhabovvv), phone +998 99 397 61 06
+- Office: Alisher Navoiy street 27, Shaykhontokhur district, Tashkent 100011 (near Alisher Navoiy metro), Mon–Sat 9:00–19:00, +998 95 018 33 33, b.e.kodirov@gmail.com
+- Parent company: GSR Logistics, https://gsrlogistics.uz/ (road cargo, rail containers, sourcing, buying from 1688/Taobao, customs)
+
+## Pages (Uzbek)
+- [Xitoydan Toshkentga avia kargo: 5–10 kun, 9 $/kg dan | GSR Air Cargo](https://avia.gsrlogistics.uz/)
+- [Xitoydan tijorat yuklari avia orqali: 11,5 $/kg | GSR Air Cargo](https://avia.gsrlogistics.uz/tijorat-yuklari/)
+- [Xitoydan shaxsiy posilka avia orqali: Taobao, 1688, Pinduoduo | GSR Air Cargo](https://avia.gsrlogistics.uz/shaxsiy-yuklar/)
+- [Avia kargo narxlari: Xitoy → Toshkent, 1 kg narxi | GSR Air Cargo](https://avia.gsrlogistics.uz/narxlar/)
+- [Avia kargoda taqiqlangan yuklar: batareya, suyuqlik, magnit | GSR Air Cargo](https://avia.gsrlogistics.uz/taqiqlangan-yuklar/)
+- [Avia kargo boʻyicha savollar: narx, muddat, bojxona | GSR Air Cargo](https://avia.gsrlogistics.uz/savollar/)
+- [Aloqa: GSR Air Cargo menejerlari, Toshkent, Alisher Navoiy 27](https://avia.gsrlogistics.uz/aloqa/)
+- [Ivudan (Yiwu) Toshkentga avia kargo: 5–10 kun, 9 $/kg | GSR Air Cargo](https://avia.gsrlogistics.uz/ivu-toshkent/)
+- [Guanchjoudan Toshkentga avia kargo: 5–10 kun, 9 $/kg | GSR Air Cargo](https://avia.gsrlogistics.uz/guanchjou-toshkent/)
+
+## Pages (Russian)
+- [Авиакарго из Китая в Ташкент: 5–10 дней, от 9 $/кг | GSR Air Cargo](https://avia.gsrlogistics.uz/ru/)
+- [Коммерческие грузы из Китая самолётом: от 11,5 $/кг | GSR Air Cargo](https://avia.gsrlogistics.uz/ru/kommercheskie-gruzy/)
+- [Личные посылки из Китая самолётом: Taobao, 1688, Pinduoduo | GSR Air Cargo](https://avia.gsrlogistics.uz/ru/lichnye-posylki/)
+- [Цены на авиакарго Китай → Ташкент: стоимость 1 кг | GSR Air Cargo](https://avia.gsrlogistics.uz/ru/ceny/)
+- [Что нельзя отправить авиакарго: батареи, жидкости, магниты | GSR Air Cargo](https://avia.gsrlogistics.uz/ru/zapreshchennye-gruzy/)
+- [Вопросы об авиакарго: цена, сроки, таможня | GSR Air Cargo](https://avia.gsrlogistics.uz/ru/voprosy/)
+- [Контакты GSR Air Cargo: менеджеры, Ташкент, ул. Алишера Навои, 27](https://avia.gsrlogistics.uz/ru/kontakty/)
+- [Авиакарго из Иу (Yiwu) в Ташкент: 5–10 дней, 9 $/кг | GSR Air Cargo](https://avia.gsrlogistics.uz/ru/iu-tashkent/)
+- [Авиакарго из Гуанчжоу в Ташкент: 5–10 дней, 9 $/кг | GSR Air Cargo](https://avia.gsrlogistics.uz/ru/guanchzhou-tashkent/)
+
+## Other languages
+- [Air Cargo China to Tashkent: 5–10 Days, from $9/kg | GSR Air Cargo](https://avia.gsrlogistics.uz/en/)
+- [中国到乌兹别克斯坦塔什干空运：5–10 天，9 美元/公斤起 | GSR Air Cargo](https://avia.gsrlogistics.uz/zh/)
+
+## Optional
+- [Full fact sheet and all questions and answers](https://avia.gsrlogistics.uz/llms-full.txt)
+- [Sitemap](https://avia.gsrlogistics.uz/sitemap.xml)

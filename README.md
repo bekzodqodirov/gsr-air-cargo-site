@@ -34,7 +34,7 @@ GitHub Pages HTTPS ga yo'naltirish, `/sahifa` → `/sahifa/` va `404.html` ni o'
 
 ## Ishga tushgandan keyin (birinchi hafta)
 
-1. **Google Search Console:** saytni qo'shing, `https://avia.gsrlogistics.uz/sitemap.xml` ni yuboring. Tasdiqlash uchun DNS TXT yozuvi yoki Google bergan HTML faylni `public/` ga qo'shing.
+1. **Google Search Console:** saytni qo'shing, `https://avia.gsrlogistics.uz/sitemap.xml` ni yuboring. Tasdiqlash uchun DNS TXT yozuvi yoki Google bergan HTML faylni `docs/` ga qo'shing.
 2. **Yandex Webmaster:** sayt va sitemap qo'shing (O'zbekistonda Yandex muhim).
 3. **Bing Webmaster Tools:** Search Console dan import qiling. ChatGPT qidiruvi va Copilot Bing indeksidan foydalanadi.
 4. **IndexNow:** kalit fayli tayyor (`b36837bae0a247b98a7978ea6b923eac.txt`), Bing va Yandex yangi sahifalarni tezroq ko'radi.

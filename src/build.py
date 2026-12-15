@@ -32,16 +32,16 @@ HREFLANG = {"uz": "uz", "ru": "ru", "en": "en", "zh": "zh-Hans"}
 LANG_LABEL = {"uz": "UZ", "ru": "RU", "en": "EN", "zh": "中文"}
 LANG_TITLE = {"uz": "O\u02bbzbekcha", "ru": "Русский", "en": "English", "zh": "简体中文"}
 OG_LOCALE = {"uz": "uz_UZ", "ru": "ru_RU", "en": "en_US", "zh": "zh_CN"}
-ANCHOR = {"home": "#top", "commercial": "#commercial", "personal": "#personal", "prices": "#prices", "calc": "#calculator",
+ANCHOR = {"home": "#top", "commercial": "#bulk", "prices": "#prices", "calc": "#calculator",
           "forbidden": "#restrictions", "faq": "#faq", "contacts": "#contacts", "yiwu": "#warehouses", "guangzhou": "#warehouses"}
-HEADER_NAV = {"uz": ["commercial", "personal", "prices", "faq", "contacts"],
-              "ru": ["commercial", "personal", "prices", "faq", "contacts"],
-              "en": ["commercial", "personal", "prices", "calc", "forbidden", "faq", "contacts"],
-              "zh": ["commercial", "personal", "prices", "calc", "forbidden", "faq", "contacts"]}
-MENU_NAV = {"uz": ["home", "commercial", "personal", "prices", "forbidden", "faq", "contacts", "yiwu", "guangzhou"],
-            "ru": ["home", "commercial", "personal", "prices", "forbidden", "faq", "contacts", "yiwu", "guangzhou"],
-            "en": ["commercial", "personal", "prices", "calc", "forbidden", "faq", "contacts"],
-            "zh": ["commercial", "personal", "prices", "calc", "forbidden", "faq", "contacts"]}
+HEADER_NAV = {"uz": ["commercial", "prices", "forbidden", "faq", "contacts"],
+              "ru": ["commercial", "prices", "forbidden", "faq", "contacts"],
+              "en": ["commercial", "prices", "calc", "forbidden", "faq", "contacts"],
+              "zh": ["commercial", "prices", "calc", "forbidden", "faq", "contacts"]}
+MENU_NAV = {"uz": ["home", "commercial", "prices", "forbidden", "faq", "contacts", "yiwu", "guangzhou"],
+            "ru": ["home", "commercial", "prices", "forbidden", "faq", "contacts", "yiwu", "guangzhou"],
+            "en": ["commercial", "prices", "calc", "forbidden", "faq", "contacts"],
+            "zh": ["commercial", "prices", "calc", "forbidden", "faq", "contacts"]}
 UI = {
     "uz": {"lang": "Sayt tili", "nav": "Asosiy menyu", "quick": "Tezkor aloqa", "bc": "Navigatsiya zanjiri",
            "home": "GSR Air Cargo, bosh sahifa", "stats": "Asosiy raqamlar"},
@@ -56,7 +56,6 @@ ORG_ID = K.DOMAIN + "/#org"
 SITE_ID = K.DOMAIN + "/#website"
 SVC_ID = K.DOMAIN + "/#air-cargo"
 TOK = {"%TGC%": K.TG_COMMERCIAL, "%TELC_H%": K.TEL_COMMERCIAL_H, "%TELC%": K.TEL_COMMERCIAL,
-       "%TGP%": K.TG_PERSONAL, "%TELP_H%": K.TEL_PERSONAL_H, "%TELP%": K.TEL_PERSONAL,
        "%TELO_H%": K.TEL_OFFICE_H, "%TELO%": K.TEL_OFFICE, "%BOT%": "@" + K.TG_BOT,
        "%EMAIL%": K.EMAIL, "%MAP%": K.YANDEX_MAP}
 
@@ -82,10 +81,12 @@ def deep(x, f):
 
 def load(lang):
     mod = __import__("text_" + lang)
+    rate = rate_from(mod.T, lang)   # "8,5 $/kg dan" once the owner sets TIERS, else "so'rov bo'yicha"
 
     def f(s):
         for k, v in TOK.items():
             s = s.replace(k, v)
+        s = s.replace("%RATE%", rate)
         if lang == "zh":   # keep a number with its Chinese unit (5–10 天, 9 美元) on one line
             s = re.sub(r"(\d) (?=[\u4e00-\u9fff])", "\\1\u00a0", s)
         return uzfix(s) if lang == "uz" else s
@@ -156,31 +157,32 @@ class Ctx:
     def asset(self, path):
         return os.path.relpath("/" + path, "/" + self.slug.strip("/"))
 
-    def tg(self, aud, text=None):
-        h = K.TG_COMMERCIAL if aud == "c" else K.TG_PERSONAL
-        t = self.T["hello_c" if aud == "c" else "hello_p"] if text is None else text
-        return "https://t.me/" + h + ("?text=" + urllib.parse.quote(t) if t else "")
+    def tg(self, text=None):
+        t = self.T["hello"] if text is None else text
+        return "https://t.me/" + K.TG_COMMERCIAL + ("?text=" + urllib.parse.quote(t) if t else "")
+
+    def small_url(self):
+        """Parent site's air cargo page: where small parcels (under MIN_KG) go."""
+        return K.PARENT + K.P["avia"][self.lang if self.lang in ("uz", "ru", "en") else "en"]
 
 
-def mgr(aud):
-    if aud == "c":
-        return K.TG_COMMERCIAL, K.TEL_COMMERCIAL, K.TEL_COMMERCIAL_H
-    return K.TG_PERSONAL, K.TEL_PERSONAL, K.TEL_PERSONAL_H
-
-
-def a_tg(c, aud, cls, label=None, two=False):
-    h, _, _ = mgr(aud)
+def a_tg(c, cls, label=None, two=False):
     T = c.T
     if two:
-        lab = T["aud_c"] if aud == "c" else T["aud_p_short"]
-        return (f'<a class="btn {cls} b-two" href="{esc(c.tg(aud))}" target="_blank" rel="noopener">'
-                f'{ic("tg")}<span>{lab}</span><small>@{h}</small></a>')
-    return f'<a class="btn {cls}" href="{esc(c.tg(aud))}" target="_blank" rel="noopener">{ic("tg")}{label or T["btn_tg"]}</a>'
+        return (f'<a class="btn {cls} b-two" href="{esc(c.tg())}" target="_blank" rel="noopener">'
+                f'{ic("tg")}<span>{T["btn_tg_short"]}</span><small>@{K.TG_COMMERCIAL}</small></a>')
+    return f'<a class="btn {cls}" href="{esc(c.tg())}" target="_blank" rel="noopener">{ic("tg")}{label or T["btn_tg"]}</a>'
 
 
-def a_tel(aud, cls, label):
-    _, tel, _ = mgr(aud)
-    return f'<a class="btn {cls}" href="tel:{tel}">{ic("phone")}{label}</a>'
+def a_tel(c, cls, label=None, two=False, tel=K.TEL_COMMERCIAL, telh=K.TEL_COMMERCIAL_H):
+    if two:
+        return (f'<a class="btn {cls} b-two" href="tel:{tel}">{ic("phone")}<span>{c.T["btn_call"]}</span><small>{telh}</small></a>')
+    return f'<a class="btn {cls}" href="tel:{tel}">{ic("phone")}{label or telh}</a>'
+
+
+def acts_main(c, cls1="b-red", cls2="b-line"):
+    """The two main actions everywhere: Telegram to the manager, and a phone call."""
+    return a_tg(c, cls1, two=True) + a_tel(c, cls2, two=True)
 
 
 def sh(eb, h, intro=None, more="", hid=None):
@@ -203,6 +205,91 @@ def band(inner, cls="", sid=None, label=None):
 
 def ck(items, cls="ck"):
     return f'<ul class="{cls}">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+
+# ---------------------------------------------------------------- numbers and tariffs
+MONTHS = {"uz": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
+          "ru": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+          "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+
+def num(v, lang):
+    """1000 -> '1 000' (uz, ru), '1,000' (en), '1000' (zh); 8.5 -> '8,5' (uz, ru), '8.5' (en, zh)."""
+    s = f"{v:,.2f}".rstrip("0").rstrip(".")
+    if lang in ("uz", "ru"):
+        return s.replace(",", " ").replace(".", ",")
+    return s.replace(",", "") if lang == "zh" else s
+
+
+def human_date(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    if lang == "uz":
+        return f"{y}-yil {d}-{MONTHS['uz'][m - 1]}"
+    if lang == "ru":
+        return f"{d} {MONTHS['ru'][m - 1]} {y} года"
+    if lang == "zh":
+        return f"{y} 年 {m} 月 {d} 日"
+    return f"{d} {MONTHS['en'][m - 1]} {y}"
+
+
+def min_rate(k):
+    return min(r[k] for _, r in K.TIERS)
+
+
+def rate_from(T, lang, k="o"):
+    """'8,5 $/kg dan' from the cheapest tier, or 'so'rov bo'yicha' while the owner has not set rates."""
+    TT = T["tariff"]
+    return TT["from_rate"].format(r=num(min_rate(k), lang)) if K.TIERS else TT["ask"]
+
+
+def tier_labels(c):
+    TT = c.T["tariff"]
+    out = []
+    for i, (a, _) in enumerate(K.TIERS):
+        if i + 1 < len(K.TIERS):
+            out.append(TT["rng"].format(a=num(a, c.lang), b=num(K.TIERS[i + 1][0] - 1, c.lang)))
+        else:
+            out.append(TT["from"].format(a=num(a, c.lang)))
+    return out
+
+
+def rate_html(c, v):
+    return f'{num(v, c.lang)} <small>{c.T["tariff"]["unit"]}</small>'
+
+
+def tariff_table(c, hl=None):
+    TT = c.T["tariff"]
+    body = []
+    for i, (name, sub, k) in enumerate(TT["rows"]):
+        cls = ' class="hl"' if hl == i else ""
+        if K.TIERS:
+            cells = "".join(f'<td class="p">{rate_html(c, r[k])}</td>' for _, r in K.TIERS)
+        else:
+            cells = f'<td class="p"><small>{TT["ask"]}</small></td>'
+        body.append(f'<tr{cls}><td><b>{name}</b><span>{sub}</span></td>{cells}</tr>')
+    if K.TIERS and len(K.TIERS) > 1:
+        heads = "".join(f'<th scope="col" class="p">{h}</th>' for h in tier_labels(c))
+    else:
+        heads = f'<th scope="col" class="p">{TT["th"][1]}</th>'
+    return (f'<div class="tw"><table class="tbl"><thead><tr><th scope="col">{TT["th"][0]}</th>{heads}</tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>')
+
+
+def tariff_note(c):
+    TT = c.T["tariff"]
+    if K.TIERS:
+        return TT["note"] + (c.sp + TT["upd"].format(d=human_date(K.TIERS_DATE, c.lang)) if K.TIERS_DATE else "")
+    return TT["note"] + c.sp + TT["ask_note"]
+
+
+def tariff_summary(c, extra=True):
+    """Rows for side panels: minimum batch, price per goods category, chargeable weight rule, transit."""
+    TT = c.T["tariff"]
+    rows = [(TT["min_l"], TT["min_v"])]
+    rows += [(name, rate_from(c.T, c.lang, k)) for name, _, k in TT["rows"]]
+    if extra:
+        rows += [(TT["vol_l"], TT["vol_v"]), (TT["eta_l"], TT["eta_v"])]
+    return rows
 
 
 # ---------------------------------------------------------------- header / footer
@@ -243,11 +330,8 @@ def footer(c):
         pages.append(f'<li><a href="{c.nav_href(k)}">{T["nav"][k]}</a></li>')
     parent = "".join(f'<li><a href="{K.PARENT}{K.P[k][c.lang if c.lang in ("uz", "ru", "en") else "en"]}">{lab}</a></li>'
                      for k, lab in F["parent"])
-    cc, cp = mgr("c"), mgr("p")
-    contacts = (f'<li>{T["aud_c"]}{c.co}<a href="https://t.me/{cc[0]}" target="_blank" rel="noopener">@{cc[0]}</a></li>'
-                f'<li><a href="tel:{cc[1]}">{cc[2]}</a></li>'
-                f'<li>{T["aud_p_short"]}{c.co}<a href="https://t.me/{cp[0]}" target="_blank" rel="noopener">@{cp[0]}</a></li>'
-                f'<li><a href="tel:{cp[1]}">{cp[2]}</a></li>'
+    contacts = (f'<li>{T["mgr_short"]}{c.co}<a href="https://t.me/{K.TG_COMMERCIAL}" target="_blank" rel="noopener">@{K.TG_COMMERCIAL}</a></li>'
+                f'<li><a href="tel:{K.TEL_COMMERCIAL}">{K.TEL_COMMERCIAL_H}</a></li>'
                 f'<li>{T["office_l"]}{c.co}<a href="tel:{K.TEL_OFFICE}">{K.TEL_OFFICE_H}</a></li>'
                 f'<li><a href="mailto:{K.EMAIL}">{K.EMAIL}</a></li>'
                 f'<li>{F["bot"]}{c.co}<a href="https://t.me/{K.TG_BOT}" target="_blank" rel="noopener">@{K.TG_BOT}</a></li>'
@@ -264,7 +348,7 @@ def footer(c):
 def mbar(c):
     T = c.T
     return (f'<nav class="mbar" aria-label="{c.ui["quick"]}">'
-            f'{a_tg(c, "c", "b-red", T["mbar_c"])}{a_tg(c, "p", "b-line", T["mbar_p"])}</nav>')
+            f'{a_tg(c, "b-red", T["mbar_tg"])}<a class="btn b-line" href="tel:{K.TEL_COMMERCIAL}">{ic("phone")}{T["mbar_call"]}</a></nav>')
 
 
 # ---------------------------------------------------------------- blocks
@@ -290,9 +374,10 @@ def hero_home(c):
     return (f'<section class="hero" id="top" aria-labelledby="h1"><div class="hgrid">'
             f'<div class="h-t"><p class="eb">{P["eb"]}</p><h1 id="h1">{P["h1"]}{c.sp}<span class="g">{P["h1g"]}</span></h1></div>'
             f'<div class="h-c"><p class="intro">{P["lead"]}</p>'
-            f'<div class="acts">{a_tg(c, "c", "b-red", two=True)}{a_tg(c, "p", "b-line", two=True)}</div>'
+            f'<div class="acts">{acts_main(c)}</div>'
             f'<p class="hmeta"><a href="#calculator">{P["calc_link"]}</a> · {T["office_l"]}{c.co}'
-            f'<a href="tel:{K.TEL_OFFICE}">{K.TEL_OFFICE_H}</a> · {T["hours"]}</p></div>'
+            f'<a href="tel:{K.TEL_OFFICE}">{K.TEL_OFFICE_H}</a> · {T["hours"]}</p>'
+            f'<p class="hsmall">{T["small_q"]} <a href="{c.small_url()}" rel="noopener">{T["small_a"]}</a></p></div>'
             f'<div class="h-b">{board(c)}</div>'
             f'<div class="h-s"><div class="sky">{svg.sky("d", L)}{svg.sky("t", L)}{svg.sky("m", L)}</div></div>'
             f'</div></section>')
@@ -303,41 +388,24 @@ def stats(c):
     return f'<div class="stats" role="region" aria-label="{c.ui["stats"]}"><div class="sgrid">{items}</div></div>'
 
 
-def aud_card(c, aud):
-    T = c.T
-    D = T["duo"][aud]
-    dark = aud == "c"
-    h, tel, telh = mgr(aud)
-    sid = "commercial" if aud == "c" else "personal"
-    page = sid
-    b1, b2 = ("b-white", "b-ghost") if dark else ("b-red", "b-line")
+def offer_section(c):
+    """Who the site is for: one dark card for bulk batches, one small card that sends small parcels to the parent site."""
+    P, T = c.P, c.T
+    D, S = T["offer"], T["small"]
     prices = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in D["prices"])
-    mo = more(c, page, D["more"])
-    return (f'<article class="aud{" dk" if dark else ""}" id="{sid}" aria-labelledby="{sid}-h">'
-            f'<div class="atop"><div><p class="atag">{D["tag"]}</p><h3 id="{sid}-h">{D["h"]}</h3><p class="lead">{D["lead"]}</p></div>'
-            f'<span class="aico">{ic("brief" if aud == "c" else "user")}</span></div>'
-            f'{ck(D["items"])}<div class="aprice">{prices}</div>'
-            f'<div class="who"><p class="h">{T["mgr_" + aud]}<b>@{h}</b>{telh}</p>'
-            f'<div class="acts">{a_tg(c, aud, b1)}{a_tel(aud, b2, T["btn_call"])}</div></div>{mo}</article>')
-
-
-def duo_section(c):
-    P = c.P
-    return band(sh(P["duo_eb"], P["duo_h"], P["duo_intro"], hid="duo-h") +
-                f'<div class="duo">{aud_card(c, "c")}{aud_card(c, "p")}</div>', sid="directions", label="duo-h")
-
-
-def tariff_table(c, rows=None, hl=None):
-    TT = c.T["tariff"]
-    rows = rows if rows is not None else TT["rows"]
-    body = []
-    for i, (name, sub, p) in enumerate(rows):
-        price = f'<small>{TT["ind"]}</small>' if p == "ind" else f'{p} <small>{TT["unit"]}</small>'
-        cls = ' class="hl"' if hl == i else ""
-        body.append(f'<tr{cls}><td><b>{name}</b><span>{sub}</span></td><td class="p">{price}</td></tr>')
-    th = TT["th"]
-    return (f'<div class="tw"><table class="tbl"><thead><tr><th scope="col">{th[0]}</th><th scope="col" class="p">{th[1]}</th></tr></thead>'
-            f'<tbody>{"".join(body)}</tbody></table></div>')
+    big = (f'<article class="aud dk" aria-labelledby="bulk-h">'
+           f'<div class="atop"><div><p class="atag">{D["tag"]}</p><h3 id="bulk-h">{D["h"]}</h3><p class="lead">{D["lead"]}</p></div>'
+           f'<span class="aico">{ic("plane")}</span></div>'
+           f'{ck(D["items"])}<div class="aprice">{prices}</div>'
+           f'<div class="who"><p class="h">{T["mgr_c"]}<b>@{K.TG_COMMERCIAL}</b>{K.TEL_COMMERCIAL_H}</p>'
+           f'<div class="acts">{a_tg(c, "b-white")}{a_tel(c, "b-ghost", T["btn_call"])}</div></div>'
+           f'{more(c, "commercial", D["more"])}</article>')
+    small = (f'<aside class="aud sm" aria-labelledby="small-h"><div class="atop"><div><p class="atag">{S["tag"]}</p>'
+             f'<h3 id="small-h">{S["h"]}</h3><p class="lead">{S["lead"]}</p></div><span class="aico">{ic("box")}</span></div>'
+             f'{ck(S["items"], "xl")}'
+             f'<div class="acts"><a class="btn b-line" href="{c.small_url()}" rel="noopener">{S["btn"]}</a></div></aside>')
+    return band(sh(P["duo_eb"], P["duo_h"], P["duo_intro"], hid="duo-h") + f'<div class="duo duo-x">{big}{small}</div>',
+                sid="bulk", label="duo-h")
 
 
 def incl_panel(c):
@@ -348,7 +416,7 @@ def incl_panel(c):
 
 def prices_section(c, eb, h, intro, more_html="", cls="alt"):
     return band(sh(eb, h, intro, more_html, hid="prices-h") +
-                f'<div class="two w"><div>{tariff_table(c)}<p class="note mt">{c.T["tariff"]["note"]}</p></div>{incl_panel(c)}</div>',
+                f'<div class="two w"><div>{tariff_table(c)}<p class="note mt">{tariff_note(c)}</p></div>{incl_panel(c)}</div>',
                 cls, "prices", "prices-h")
 
 
@@ -362,9 +430,13 @@ def seg(name, opts, checked, label_id):
     return f'<fieldset class="seg" aria-labelledby="{label_id}">' + "".join(out) + "</fieldset>"
 
 
-def calculator(c, preset="p"):
+CALC_DEFAULTS = {"kg": "350", "n": "12", "L": "60", "W": "50", "H": "40", "val": "5000"}
+
+
+def calculator(c):
     C = c.T["calc"]
-    cat = "s" if preset == "c" else "o"
+    d = CALC_DEFAULTS
+    cats = [(k, lab, (rate_from(c.T, c.lang, k) if K.TIERS else sub)) for k, lab, sub in C["cat"]]
 
     def inp(i, val, unit, mode="decimal", aria=None, lab=None):
         a = f' aria-label="{esc(aria)}"' if aria else ""
@@ -376,28 +448,26 @@ def calculator(c, preset="p"):
         return (f'<label class="chk"><input type="checkbox" id="{i}"{" checked" if on else ""}>'
                 f'<span>{pair[0]}</span><em>{pair[1]}</em></label>')
     form = (f'<form id="calc" novalidate><div class="mini" id="mini" aria-hidden="true"></div>'
-            f'<div><span class="fl" id="aud-l">{C["aud_l"]}</span>{seg("aud", C["aud"], preset, "aud-l")}</div>'
-            f'<div class="r2">{inp("kg", "8", C["js"]["kg"], lab=C["kg_l"])}{inp("n", "1", C["n_u"], "numeric", lab=C["n_l"])}</div>'
+            f'<div class="r2">{inp("kg", d["kg"], C["js"]["kg"], lab=C["kg_l"])}{inp("n", d["n"], C["n_u"], "numeric", lab=C["n_l"])}</div>'
             f'<div><span class="fl" id="dim-l">{C["dim_l"]}</span><div class="r3">'
-            f'{inp("L", "50", C["cm"], aria=C["L"] + ", " + C["cm"])}{inp("W", "40", C["cm"], aria=C["W"] + ", " + C["cm"])}'
-            f'{inp("H", "30", C["cm"], aria=C["H"] + ", " + C["cm"])}</div>'
+            f'{inp("L", d["L"], C["cm"], aria=C["L"] + ", " + C["cm"])}{inp("W", d["W"], C["cm"], aria=C["W"] + ", " + C["cm"])}'
+            f'{inp("H", d["H"], C["cm"], aria=C["H"] + ", " + C["cm"])}</div>'
             f'<p class="hint">{C["L"]} × {C["W"]} × {C["H"]}. {C["dim_hint"]}</p></div>'
-            f'<div><span class="fl" id="cat-l">{C["cat_l"]}</span>{seg("cat", C["cat"], cat, "cat-l")}</div>'
+            f'<div><span class="fl" id="cat-l">{C["cat_l"]}</span>{seg("cat", cats, "o", "cat-l")}</div>'
             f'<div><span class="fl" id="ex-l">{C["ex_l"]}</span><fieldset class="chks" aria-labelledby="ex-l">'
             f'{chk("xph", C["ph"])}{chk("xrp", C["rp"])}{chk("xck", C["ck"])}{chk("xin", C["in"])}'
-            f'<div id="valbox" hidden>{inp("val", "300", "$", lab=C["val_l"])}</div>'
-            f'{chk("xdl", C["dl"], True)}</fieldset></div>'
+            f'<div id="valbox" hidden>{inp("val", d["val"], "$", lab=C["val_l"])}</div></fieldset></div>'
             f'<div><button type="button" class="btn b-line" id="rs">{C["reset"]}</button></div></form>')
-    res = (f'<div class="res" aria-live="polite"><span class="k">{C["res_k"]}</span>'
+    res = (f'<div class="res" aria-live="polite"><span class="k" id="resk">{C["res_k"]}</span>'
            f'<output class="tot" id="tot" for="kg n L W H">—</output><span class="eta" id="eta"></span>'
            f'<dl id="br"></dl><p class="tip" id="tip"></p>'
-           f'<div class="acts"><a class="btn b-white" id="go" href="{esc(c.tg(preset))}" target="_blank" rel="noopener">{ic("tg")}<span>{C["go"]}</span></a></div>'
+           f'<div class="acts"><a class="btn b-white" id="go" href="{esc(c.tg())}" target="_blank" rel="noopener">{ic("tg")}<span>{C["go"]}</span></a></div>'
            f'<small>{C["small"]}</small></div>')
     return f'<div class="calc">{form}{res}</div>'
 
 
-def calc_section(c, eb, h, intro, preset="p", cls=""):
-    return band(sh(eb, h, intro, hid="calc-h") + calculator(c, preset), cls, "calculator", "calc-h")
+def calc_section(c, eb, h, intro, cls=""):
+    return band(sh(eb, h, intro, hid="calc-h") + calculator(c), cls, "calculator", "calc-h")
 
 
 def steps_list(steps, cls="steps"):
@@ -465,26 +535,23 @@ def faq_section(c, eb, h, items, more_html="", cls="alt"):
 def lead_form(c):
     L = c.T["lead"]
     return (f'<form class="form" id="lead" novalidate><h3>{L["h"]}</h3>'
-            f'<div><span class="fl" id="laud-l">{L["aud_l"]}</span>{seg("laud", L["aud"], "p", "laud-l")}</div>'
             f'<div><label class="fl" for="nm">{L["nm"]}</label><div class="inp"><input id="nm" name="nm" autocomplete="name"></div></div>'
+            f'<div><label class="fl" for="co">{L["co"]}</label><div class="inp"><input id="co" name="co" autocomplete="organization"></div></div>'
             f'<div><label class="fl" for="ph">{L["ph"]}</label><div class="inp"><input id="ph" name="ph" type="tel" autocomplete="tel" placeholder="{L["ph_ph"]}"></div></div>'
             f'<div><label class="fl" for="cg">{L["cg"]}</label><textarea id="cg" name="cg" rows="3" placeholder="{esc(L["cg_ph"])}"></textarea></div>'
             f'<button class="btn b-red" type="submit">{ic("tg")}{L["submit"]}</button>'
             f'<p class="note">{L["note"]}</p>'
             f'<div class="sent" id="sent" aria-live="polite"><p>{L["sent"]}</p><pre id="msg"></pre>'
-            f'<div class="acts"><a class="btn b-red" id="lgo" href="https://t.me/{K.TG_PERSONAL}" target="_blank" rel="noopener">{ic("tg")}<span>{L["open"]}</span></a>'
+            f'<div class="acts"><a class="btn b-red" id="lgo" href="https://t.me/{K.TG_COMMERCIAL}" target="_blank" rel="noopener">{ic("tg")}<span>{L["open"]}</span></a>'
             f'<button type="button" class="btn b-line" id="lcp">{L["copy"]}</button></div></div></form>')
 
 
 def mgr_cards(c):
     T = c.T
-    out = []
-    for aud in ("c", "p"):
-        h, tel, telh = mgr(aud)
-        out.append(f'<div class="mgr"><span class="l">{ic("brief" if aud == "c" else "user")}{T["mgr_" + aud]}</span>'
-                   f'<a class="h" href="https://t.me/{h}" target="_blank" rel="noopener">@{h}</a><a class="p" href="tel:{tel}">{telh}</a>'
-                   f'<div class="acts">{a_tg(c, aud, "b-white")}{a_tel(aud, "b-ghost", T["btn_call"])}</div></div>')
-    return '<div class="mgrs">' + "".join(out) + "</div>"
+    return (f'<div class="mgrs"><div class="mgr"><span class="l">{ic("brief")}{T["mgr_c"]}</span>'
+            f'<a class="h" href="https://t.me/{K.TG_COMMERCIAL}" target="_blank" rel="noopener">@{K.TG_COMMERCIAL}</a>'
+            f'<a class="p" href="tel:{K.TEL_COMMERCIAL}">{K.TEL_COMMERCIAL_H}</a>'
+            f'<div class="acts">{a_tg(c, "b-white")}{a_tel(c, "b-ghost", T["btn_call"])}</div></div></div>')
 
 
 def contact_section(c, eb=None, h=None, intro=None):
@@ -515,7 +582,7 @@ def addresses_section(c, P, cls="alt"):
 
 def cta_band(c, h, p):
     return (f'<section class="band inv tight"><div class="wrap cta"><div><h2>{h}</h2><p class="intro">{p}</p></div>'
-            f'<div class="acts">{a_tg(c, "c", "b-white", two=True)}{a_tg(c, "p", "b-ghost", two=True)}</div></div></section>')
+            f'<div class="acts">{acts_main(c, "b-white", "b-ghost")}</div></div></section>')
 
 
 def cards(items, cls="cards", c=None):
@@ -539,10 +606,6 @@ def dl_rows(rows):
     return '<dl class="dl">' + "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in rows) + "</dl>"
 
 
-def both_two(c):
-    return a_tg(c, "c", "b-red", two=True) + a_tg(c, "p", "b-line", two=True)
-
-
 # ---------------------------------------------------------------- pages
 def faq_flat(c):
     return [qa for _, g in c.FAQ for qa in g]
@@ -557,7 +620,7 @@ def page_home(c):
     P, T = c.P, c.T
     hf = c.d["HOME_FAQ"]
     items = [c.FAQ[g][1][i] for g, i in hf] if hf else faq_flat(c)
-    out = [hero_home(c), stats(c), duo_section(c),
+    out = [hero_home(c), stats(c), offer_section(c),
            prices_section(c, P["pr_eb"], P["pr_h"], P["pr_intro"], more(c, "prices", T["more_prices"])),
            calc_section(c, P["calc_eb"], P["calc_h"], P["calc_intro"]),
            process_section(c, P["st_eb"], P["st_h"]),
@@ -569,68 +632,44 @@ def page_home(c):
             (faq_section(c, P["faq_eb"], P["faq_h"], items, more(c, "faq", T["more_faq"]), "alt") if hf
              else faq_grouped(c, P["faq_eb"], P["faq_h"])),
             contact_section(c)]
-    faq_ld = None if hf else items
-    return "".join(out), faq_ld
+    return "".join(out), items
+
+
+def mgr_note(c):
+    T = c.T
+    return (f'<p class="note mt">{T["mgr_c"]}{c.co}<a href="https://t.me/{K.TG_COMMERCIAL}" target="_blank" rel="noopener">@{K.TG_COMMERCIAL}</a>, '
+            f'<a href="tel:{K.TEL_COMMERCIAL}">{K.TEL_COMMERCIAL_H}</a></p>')
 
 
 def page_commercial(c):
     P, T = c.P, c.T
-    rows = [T["tariff"]["rows"][i] for i in (1, 2, 3, 0)]
-    aside = (f'<aside class="panel"><h2 class="h3">{P["aside_h"]}</h2>'
-             + dl_rows([(r[0], (r[2] + " " + T["tariff"]["unit"]) if r[2] != "ind" else T["tariff"]["ind"]) for r in rows])
-             + f'<p class="note mt">{T["mgr_c"]}: <a href="https://t.me/{K.TG_COMMERCIAL}" target="_blank" rel="noopener">@{K.TG_COMMERCIAL}</a>, '
-             f'<a href="tel:{K.TEL_COMMERCIAL}">{K.TEL_COMMERCIAL_H}</a></p></aside>')
-    acts = a_tg(c, "c", "b-red") + a_tel("c", "b-line", K.TEL_COMMERCIAL_H)
-    out = [page_hero(c, aside, acts),
+    aside = f'<aside class="panel"><h2 class="h3">{P["aside_h"]}</h2>{dl_rows(tariff_summary(c, extra=False))}{mgr_note(c)}</aside>'
+    out = [page_hero(c, aside, acts_main(c)),
            band(sh(P["who_eb"], P["who_h"], hid="who-h") + cards(P["who"]), "", "who", "who-h"),
            band(sh(P["tar_eb"], P["tar_h"], P["tar_intro"], hid="tar-h") +
-                f'<div class="two w"><div>{tariff_table(c, rows, hl=0)}<p class="note mt">{T["tariff"]["note"]}</p></div>'
+                f'<div class="two w"><div>{tariff_table(c, hl=1)}<p class="note mt">{tariff_note(c)}</p></div>'
                 f'<div class="panel"><h3>{P["ex_h"]}</h3><p>{P["ex"]}</p></div></div>', "alt", "prices", "tar-h"),
            band(sh(P["doc_eb"], P["doc_h"], hid="doc-h") +
                 f'<div class="two"><div class="panel"><h3>{P["doc_a_h"]}</h3><p>{P["doc_a"]}</p></div>'
                 f'<div class="panel"><h3>{P["doc_b_h"]}</h3>{ck(P["doc_b"])}<p class="note mt">{P["doc_b_note"]}</p></div></div>',
                 "", "customs", "doc-h"),
            band(sh(P["prep_eb"], P["prep_h"], hid="prep-h") + cards(P["prep"]), "alt", "china", "prep-h"),
-           calc_section(c, T["nav"]["prices"], P.get("calc_h", c.PG["home"]["calc_h"]), c.PG["home"]["calc_intro"], "c"),
+           calc_section(c, T["nav"]["prices"], c.PG["home"]["calc_h"], c.PG["home"]["calc_intro"]),
            faq_section(c, P["faq_eb"], P["faq_h"], P["faq"], more(c, "faq", T["more_faq"])),
            cta_band(c, T["cta_c"]["h"], T["cta_c"]["p"])]
     return "".join(out), P["faq"]
 
 
-def page_personal(c):
-    P, T = c.P, c.T
-    aside = f'<aside class="panel"><h2 class="h3">{P["aside_h"]}</h2>{dl_rows(P["aside_rows"])}</aside>'
-    acts = a_tg(c, "p", "b-red") + a_tel("p", "b-line", K.TEL_PERSONAL_H)
-    ex = "".join(f'<dt>{a}<span>{b}</span></dt><dd>{p}</dd>' for a, b, p in P["ex"])
-    out = [page_hero(c, aside, acts),
-           band(sh(P["how_eb"], P["how_h"], hid="how-h") + steps_list(P["how"], "steps s4"), "", "how", "how-h"),
-           band(sh(P["can_eb"], P["can_h"], hid="can-h") +
-                f'<div class="two"><div class="panel"><h3>{P["ok_h"]}</h3>{ck(P["ok"])}</div>'
-                f'<div class="panel"><h3>{P["no_h"]}</h3>{ck(P["no"], "xl")}'
-                f'<p class="mt">{more(c, "forbidden", T["more_forbidden"])}</p></div></div>', "alt", "allowed", "can-h"),
-           band(sh(P["pr_eb"], P["pr_h"], hid="pr-h") +
-                f'<div class="two w"><div>{tariff_table(c, P["rows"], hl=0)}<p class="note mt">{P["rule"]}</p></div>'
-                f'<div class="panel"><h3>{P["ex_h"]}</h3><dl class="dl">{ex}</dl><p class="note mt">{P["ex_tip"]}</p></div></div>',
-                "", "prices", "pr-h"),
-           band(sh(P["plus_eb"], P["plus_h"], hid="plus-h") + cards(P["plus"]), "alt", "benefits", "plus-h"),
-           calc_section(c, T["nav"]["prices"], c.PG["home"]["calc_h"], c.PG["home"]["calc_intro"], "p"),
-           faq_section(c, P["faq_eb"], P["faq_h"], P["faq"], more(c, "faq", T["more_faq"])),
-           cta_band(c, T["cta_p"]["h"], T["cta_p"]["p"])]
-    return "".join(out), P["faq"]
-
-
 def page_prices(c):
     P, T = c.P, c.T
-    TT = T["tariff"]
-    aside = (f'<aside class="panel"><h2 class="h3">{P["aside_h"]}</h2>'
-             + dl_rows([(r[0], (r[2] + " " + TT["unit"]) if r[2] != "ind" else TT["ind"]) for r in TT["rows"]])
-             + "</aside>")
+    aside = f'<aside class="panel"><h2 class="h3">{P["aside_h"]}</h2>{dl_rows(tariff_summary(c))}</aside>'
     a, b = P["box_a"], P["box_b"]
-    boxes = (f'<div class="panel"><h3>{T["calc"]["js"]["vol"]}</h3><dl class="dl">'
-             f'<dt>{a[0]}<span>{a[1]}</span></dt><dd>{a[2]}</dd><dt>{b[0]}<span>{b[1]}</span></dt><dd>{b[2]}</dd></dl></div>')
-    out = [page_hero(c, aside, both_two(c)),
+    boxes = (f'<div class="panel"><h3>{T["calc"]["js"]["charge"]}</h3><dl class="dl">'
+             f'<dt>{a[0]}<span>{a[1]}</span></dt><dd>{a[2]}</dd><dt>{b[0]}<span>{b[1]}</span></dt><dd>{b[2]}</dd></dl>'
+             f'<p class="note mt">{P["box_note"]}</p></div>')
+    out = [page_hero(c, aside, acts_main(c)),
            band(sh(P["tar_eb"], P["tar_h"], hid="tar-h") +
-                f'<div class="two w"><div>{tariff_table(c)}<p class="note mt">{TT["note"]}</p></div>{incl_panel(c)}</div>',
+                f'<div class="two w"><div>{tariff_table(c)}<p class="note mt">{tariff_note(c)}</p></div>{incl_panel(c)}</div>',
                 "", "prices", "tar-h"),
            band(sh(P["vw_eb"], P["vw_h"], hid="vw-h") + f'<div class="two w"><div class="prose">{P["vw"]}</div>{boxes}</div>',
                 "alt", "volume", "vw-h"),
@@ -639,18 +678,18 @@ def page_prices(c):
                 f'<div class="panel"><h3>{P["cus_b_h"]}</h3><p>{P["cus_b"]}</p></div>'
                 f'<div class="panel"><h3>{P["sea_h"]}</h3><p>{P["sea"]}</p></div>'
                 f'<div class="panel"><h3>{P["pay_h"]}</h3><p>{P["pay"]}</p></div></div>', "", "customs", "cus-h"),
-           calc_section(c, P["calc_eb"], P["calc_h"], P["calc_intro"], "p", "alt"),
+           calc_section(c, P["calc_eb"], P["calc_h"], P["calc_intro"], "alt"),
            faq_section(c, c.PG["home"]["faq_eb"], c.FAQ[0][0], c.FAQ[0][1], more(c, "faq", T["more_faq"]), ""),
            cta_band(c, T["cta"]["h"], T["cta"]["p"])]
-    return "".join(out), None
+    return "".join(out), c.FAQ[0][1]
 
 
 def page_forbidden(c):
     P, T = c.P, c.T
     aside = (f'<aside class="panel"><h2 class="h3">{P["aside_h"]}</h2><p>{P["aside_p"]}</p>'
-             f'<div class="acts">{a_tg(c, "c", "b-red", T["aud_c"])}{a_tg(c, "p", "b-line", T["aud_p_short"])}</div></aside>')
+             f'<div class="acts">{a_tg(c, "b-red")}{a_tel(c, "b-line", T["btn_call"])}</div></aside>')
     lang = c.lang if c.lang in ("uz", "ru", "en") else "en"
-    out = [page_hero(c, aside, both_two(c)),
+    out = [page_hero(c, aside, acts_main(c)),
            band(sh(P["list_eb"], P["list_h"], hid="list-h") + nog_grid(P["items"]), "", "restrictions", "list-h"),
            band(sh(P["ok_eb"], P["ok_h"], hid="ok-h") +
                 '<ul class="ok">' + "".join(f"<li>{ic('check')}{x}</li>" for x in P["ok"]) + "</ul>", "alt", "allowed", "ok-h"),
@@ -662,25 +701,22 @@ def page_forbidden(c):
     return "".join(out), P["faq"]
 
 
+def mgr_cards_light(c):
+    T = c.T
+    rows = [(f'{T["mgr_c"]}<span><a href="https://t.me/{K.TG_COMMERCIAL}" target="_blank" rel="noopener">@{K.TG_COMMERCIAL}</a></span>',
+             f'<a href="tel:{K.TEL_COMMERCIAL}">{K.TEL_COMMERCIAL_H}</a>'),
+            (f'{T["office_l"]}<span>{T["hours"]}</span>', f'<a href="tel:{K.TEL_OFFICE}">{K.TEL_OFFICE_H}</a>')]
+    return dl_rows(rows)
+
+
 def page_faq(c):
     P, T = c.P, c.T
     aside = f'<aside class="panel"><h2 class="h3">{T["nav"]["contacts"]}</h2>{mgr_cards_light(c)}</aside>'
     groups = "".join(f'<h2 class="fgrp">{g}</h2>' + faq_items(items) for g, items in c.FAQ)
-    out = [page_hero(c, aside, both_two(c)),
+    out = [page_hero(c, aside, acts_main(c)),
            band(f'<div class="faq">{groups}</div>', "", "faq"),
            cta_band(c, T["cta"]["h"], T["cta"]["p"])]
     return "".join(out), faq_flat(c)
-
-
-def mgr_cards_light(c):
-    T = c.T
-    rows = []
-    for aud in ("c", "p"):
-        h, tel, telh = mgr(aud)
-        rows.append((f'{T["aud_c"] if aud == "c" else T["aud_p_short"]}<span><a href="https://t.me/{h}" target="_blank" rel="noopener">@{h}</a></span>',
-                     f'<a href="tel:{tel}">{telh}</a>'))
-    rows.append((f'{T["office_l"]}<span>{T["hours"]}</span>', f'<a href="tel:{K.TEL_OFFICE}">{K.TEL_OFFICE_H}</a>'))
-    return dl_rows(rows)
 
 
 def page_contacts(c):
@@ -695,7 +731,7 @@ def page_contacts(c):
                 ("ig", T["footer"]["ig"], "@" + K.INSTAGRAM, f"https://www.instagram.com/{K.INSTAGRAM}/")]
     ch = '<div class="cards">' + "".join(
         f'<a class="card" href="{u}" target="_blank" rel="noopener">{ic(i)}<h3>{t}</h3><p>{d}</p></a>' for i, t, d, u in channels) + "</div>"
-    out = [page_hero(c, aside, both_two(c)),
+    out = [page_hero(c, aside, acts_main(c)),
            contact_section(c, P["mgr_eb"], P["mgr_h"], T["contact"]["intro"]),
            band(sh(P["off_eb"], P["off_h"], hid="off-h") + office, "", "office", "off-h"),
            addresses_section(c, P),
@@ -715,7 +751,7 @@ def page_route(c, which):
     else:
         first = band(sh(P["where_eb"], P["where_h"], hid="wh-h") + f'<div class="prose">{P["where"]}</div>', "", "warehouse", "wh-h")
         stages = P["stages"]
-    out = [page_hero(c, aside, both_two(c)), first,
+    out = [page_hero(c, aside, acts_main(c)), first,
            band(sh(P["goods_eb"], P["goods_h"], hid="goods-h") + cards(P["goods"]), "alt", "goods", "goods-h"),
            band(sh(P["st_eb"], P["st_h"], hid="st-h") + stages_bar(stages) + f'<p class="note mt">{T["stages_note"]}</p>',
                 "", "route", "st-h"),
@@ -724,7 +760,7 @@ def page_route(c, which):
     return "".join(out), None
 
 
-BUILDERS = {"home": page_home, "commercial": page_commercial, "personal": page_personal, "prices": page_prices,
+BUILDERS = {"home": page_home, "commercial": page_commercial, "prices": page_prices,
             "forbidden": page_forbidden, "faq": page_faq, "contacts": page_contacts,
             "yiwu": lambda c: page_route(c, "yiwu"), "guangzhou": lambda c: page_route(c, "guangzhou")}
 
@@ -735,32 +771,38 @@ def hours_spec():
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "19:00"}
 
 
-def offers(c, keys=("o", "s", "b")):
-    rows = {"o": c.T["tariff"]["rows"][0], "s": c.T["tariff"]["rows"][1], "b": c.T["tariff"]["rows"][2]}
+def offers(c):
+    """Bulk air cargo offers. Until the owner sets TIERS there is no price: one offer with the 200 kg minimum and transit."""
+    T = c.T
+    base = {"eligibleQuantity": {"@type": "QuantitativeValue", "minValue": K.MIN_KG, "unitCode": "KGM"},
+            "deliveryLeadTime": {"@type": "QuantitativeValue", "minValue": 5, "maxValue": 10, "unitCode": "DAY"},
+            "areaServed": {"@type": "Country", "name": "Uzbekistan"}, "seller": {"@id": ORG_ID}}
+    if not K.TIERS:
+        return [dict({"@type": "Offer", "name": plain(T["offer"]["h"]), "description": plain(tariff_note(c))}, **base)]
     out = []
-    for k in keys:
-        r = rows[k]
-        out.append({"@type": "Offer", "name": plain(r[0]), "description": plain(r[1]),
-                    "price": f"{K.RATES[k]:.2f}", "priceCurrency": "USD", "validFrom": K.PRICES_DATE,
-                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": K.RATES[k], "priceCurrency": "USD",
-                                           "unitCode": "KGM", "unitText": "kg",
-                                           "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "KGM"}},
-                    "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": K.MIN_KG, "unitCode": "KGM"},
-                    "deliveryLeadTime": {"@type": "QuantitativeValue", "minValue": 5, "maxValue": 10, "unitCode": "DAY"},
-                    "seller": {"@id": ORG_ID}})
+    for name, sub, k in T["tariff"]["rows"]:
+        specs = []
+        for i, (a, r) in enumerate(K.TIERS):
+            q = {"@type": "QuantitativeValue", "minValue": a, "unitCode": "KGM"}
+            if i + 1 < len(K.TIERS):
+                q["maxValue"] = K.TIERS[i + 1][0] - 1
+            specs.append({"@type": "UnitPriceSpecification", "price": r[k], "priceCurrency": "USD", "unitCode": "KGM", "unitText": "kg",
+                          "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "KGM"}, "eligibleQuantity": q})
+        o = {"@type": "Offer", "name": plain(name), "description": plain(sub),
+             "price": f"{min_rate(k):.2f}", "priceCurrency": "USD", "priceSpecification": specs}
+        if K.TIERS_DATE:
+            o["validFrom"] = K.TIERS_DATE
+        out.append(dict(o, **base))
     return out
 
 
 def ld_org(c):
     T = c.T
-    cps = []
-    for aud, typ in (("c", "sales"), ("p", "customer service")):
-        h, tel, _ = mgr(aud)
-        cps.append({"@type": "ContactPoint", "contactType": typ, "name": plain(T["mgr_" + aud]), "telephone": tel,
-                    "url": f"https://t.me/{h}", "availableLanguage": ["uz", "ru"], "areaServed": "UZ", "hoursAvailable": hours_spec()})
-    cps.append({"@type": "ContactPoint", "contactType": "customer support", "name": plain(T["office_l"]), "telephone": K.TEL_OFFICE,
-                "email": K.EMAIL, "availableLanguage": ["uz", "ru", "en", "zh"], "hoursAvailable": hours_spec()})
-    addr = {"@type": "PostalAddress", "streetAddress": "Alisher Navoiy ko\u02bbchasi, 27", "addressLocality": "Tashkent",
+    cps = [{"@type": "ContactPoint", "contactType": "sales", "name": plain(T["mgr_c"]), "telephone": K.TEL_COMMERCIAL,
+            "url": f"https://t.me/{K.TG_COMMERCIAL}", "availableLanguage": ["uz", "ru"], "areaServed": "UZ", "hoursAvailable": hours_spec()},
+           {"@type": "ContactPoint", "contactType": "customer support", "name": plain(T["office_l"]), "telephone": K.TEL_OFFICE,
+            "email": K.EMAIL, "availableLanguage": ["uz", "ru", "en", "zh"], "hoursAvailable": hours_spec()}]
+    addr = {"@type": "PostalAddress", "streetAddress": "Alisher Navoiy koʻchasi, 27", "addressLocality": "Tashkent",
             "addressRegion": "Toshkent", "postalCode": K.POSTCODE, "addressCountry": "UZ"}
     places = [{"@type": "Place", "name": "GSR receiving warehouse, Yiwu (义乌)",
                "address": {"@type": "PostalAddress", "streetAddress": "荷花南街2255号, 稠江街道", "addressLocality": "义乌市 Yiwu",
@@ -768,22 +810,28 @@ def ld_org(c):
               {"@type": "Place", "name": "GSR receiving point, Guangzhou (广州)",
                "address": {"@type": "PostalAddress", "streetAddress": "小罗永宁路89号, 钟落潭镇, 白云区", "addressLocality": "广州市 Guangzhou",
                            "addressRegion": "广东省 Guangdong", "addressCountry": "CN"}}]
-    return [{
+    org = {
         "@type": ["Organization", "LocalBusiness"], "@id": ORG_ID, "name": "GSR Air Cargo",
         "alternateName": ["GSR Avia Kargo", "GSR Авиа Карго", "GSR 空运", "GSR Logistics Air Cargo"],
+        "slogan": plain(T["offer"]["h"]),
         "description": plain(T["about"]["def"]), "url": K.DOMAIN + "/",
         "logo": {"@type": "ImageObject", "url": K.DOMAIN + "/assets/logo-512.png", "width": 512, "height": 512},
         "image": K.DOMAIN + "/assets/og/uz-home.png",
-        "telephone": K.TEL_OFFICE, "email": K.EMAIL, "address": addr,
+        "telephone": K.TEL_COMMERCIAL, "email": K.EMAIL, "address": addr,
         "geo": {"@type": "GeoCoordinates", "latitude": K.GEO[0], "longitude": K.GEO[1]},
         "hasMap": K.YANDEX_MAP, "openingHoursSpecification": [hours_spec()],
-        "priceRange": "$9–$12 / kg", "currenciesAccepted": "USD, UZS",
+        "currenciesAccepted": "USD, UZS", "paymentAccepted": "Cash, Bank transfer, Humo, Uzcard, Click, Payme",
         "areaServed": [{"@type": "Country", "name": "Uzbekistan", "sameAs": "https://www.wikidata.org/wiki/Q265"},
                        {"@type": "Country", "name": "China", "sameAs": "https://www.wikidata.org/wiki/Q148"}],
         "knowsLanguage": ["uz", "ru", "en", "zh"], "contactPoint": cps, "location": places,
         "parentOrganization": {"@id": K.PARENT_ORG_ID},
         "makesOffer": {"@id": SVC_ID},
-    }, {
+    }
+    if K.TIERS:
+        lo = min(min_rate(k) for k in ("o", "s", "b"))
+        hi = max(r[k] for _, r in K.TIERS for k in ("o", "s", "b"))
+        org["priceRange"] = f"${lo:g}–${hi:g} / kg"
+    return [org, {
         "@type": "Organization", "@id": K.PARENT_ORG_ID, "name": "GSR Logistics", "legalName": "Imex services LLC",
         "alternateName": ["GSR Group", "The Great Silk Road Group"], "url": K.PARENT + "/",
         "address": addr, "telephone": K.TEL_OFFICE,
@@ -796,26 +844,15 @@ def ld_org(c):
     }]
 
 
-def ld_service(c, sid=SVC_ID, name=None, desc=None, keys=("o", "s", "b"), audience=None):
+def ld_service(c, sid=SVC_ID, name=None, desc=None):
     H = c.PG["home"]
-    T = c.T
     s = {"@type": "Service", "@id": sid, "name": plain(name or H["og"]), "description": plain(desc or H["desc"]),
-         "serviceType": "Air freight forwarding", "category": "Air cargo, China to Uzbekistan",
+         "serviceType": "Air freight forwarding", "category": "Bulk air cargo from 200 kg, China to Uzbekistan",
          "provider": {"@id": ORG_ID}, "brand": {"@type": "Brand", "name": "GSR Air Cargo"},
          "areaServed": {"@type": "Country", "name": "Uzbekistan"}, "inLanguage": HREFLANG[c.lang],
-         "url": c.url, "offers": offers(c, keys),
-         "termsOfService": plain(T["tariff"]["note"])}
-    if audience:
-        s["audience"] = audience
-    if sid == SVC_ID:
-        def sub(aud, page):
-            D = T["duo"][aud]
-            u = (K.DOMAIN + "/" + K.PAGES[page][c.lang]) if K.PAGES[page].get(c.lang) else (c.url + ANCHOR[page])
-            return {"@type": "Offer", "itemOffered": {"@type": "Service", "@id": K.DOMAIN + "/#" + page, "name": plain(D["h"]),
-                                                      "description": plain(D["lead"]), "url": u}}
-        s["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": plain(c.PG["home"]["duo_h"]),
-                                "itemListElement": [sub("c", "commercial"), sub("p", "personal")]}
-    else:
+         "audience": {"@type": "BusinessAudience", "name": plain(c.T["offer"]["tag"])},
+         "url": c.url, "offers": offers(c), "termsOfService": plain(tariff_note(c))}
+    if sid != SVC_ID:
         s["isRelatedTo"] = {"@id": SVC_ID}
     return s
 
@@ -842,13 +879,8 @@ def ld_graph(c, title, desc, og_url, faq_items_ld):
             {"@type": "ListItem", "position": 2, "name": plain(T["nav"][c.page]), "item": c.url}]})
     g.append(ld_service(c))
     if c.page == "commercial":
-        g.append(ld_service(c, K.DOMAIN + "/#commercial", T["duo"]["c"]["h"], c.P["desc"], ("s", "b", "o"),
-                            {"@type": "BusinessAudience", "name": plain(T["aud_c"])}))
+        g.append(ld_service(c, K.DOMAIN + "/#commercial", c.P["og"], c.P["desc"]))
         wp["about"] = {"@id": K.DOMAIN + "/#commercial"}
-    if c.page == "personal":
-        g.append(ld_service(c, K.DOMAIN + "/#personal", T["duo"]["p"]["h"], c.P["desc"], ("o", "s", "b"),
-                            {"@type": "PeopleAudience", "name": plain(T["aud_p"])}))
-        wp["about"] = {"@id": K.DOMAIN + "/#personal"}
     if c.home:
         g.append({"@type": "HowTo", "@id": c.url + "#howto", "name": plain(T["howto"]), "inLanguage": HREFLANG[c.lang],
                   "step": [{"@type": "HowToStep", "position": i, "name": plain(t), "text": plain(d)}
@@ -889,7 +921,8 @@ def document(c, body, faq_ld):
                  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&amp;display=swap">')
     v = "" if PREVIEW else f"?v={VER}"
     js = deep(T["calc"]["js"], lambda s: re.sub(r"(\d)\u2013(\d)", "\\1\u2060\u2013\u2060\\2", s))  # no line break inside 30–40%
-    cfg = {"loc": T["numloc"], "cur": T["cur"], "rates": K.RATES, "tg": {"c": K.TG_COMMERCIAL, "p": K.TG_PERSONAL}, "t": js}
+    cfg = {"loc": T["numloc"], "cur": T["cur"], "min": K.MIN_KG, "vdiv": K.VOL_DIV, "tiers": K.TIERS,
+           "tg": K.TG_COMMERCIAL, "small": c.small_url(), "t": js}
     cfg_json = json.dumps(cfg, ensure_ascii=False).replace("</", "<\\/")
     return f'''<!doctype html>
 <html lang="{HREFLANG[c.lang]}" dir="ltr">
@@ -959,7 +992,7 @@ def notfound(data):
 <body>{svg.sprite()}<main id="main"><section class="ph"><div class="wrap"><div>
 <a class="logo" href="/">{svg.hex_mark()}<span>GSR Air Cargo</span></a>
 <p class="eb mt">404</p><h1>{N["h"]}</h1><p class="intro">{N["p"]}</p>
-<div class="acts"><a class="btn b-red" href="/">{N["btn"]}</a><a class="btn b-line" href="https://t.me/{K.TG_PERSONAL}">@{K.TG_PERSONAL}</a></div>
+<div class="acts"><a class="btn b-red" href="/">{N["btn"]}</a><a class="btn b-line" href="https://t.me/{K.TG_COMMERCIAL}">@{K.TG_COMMERCIAL}</a></div>
 <p class="note mt">{links}</p></div></div></section>{svg.strip()}</main></body></html>
 '''
 
@@ -1004,7 +1037,7 @@ def robots():
 
 def manifest():
     return json.dumps({"name": "GSR Air Cargo", "short_name": "GSR Avia", "lang": "uz",
-                       "description": "Air cargo from China to Tashkent: 5–10 days, from $9/kg",
+                       "description": f"Bulk air cargo from China to Tashkent for wholesale shipments from {K.MIN_KG} kg: 5–10 days",
                        "start_url": "/", "scope": "/", "display": "browser", "background_color": "#ffffff", "theme_color": "#a80a0d",
                        "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
                                  {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -1105,6 +1138,9 @@ def og_html(lang, P, font_dir):
     ff = '"Onest","WenQuanYi Zen Hei",sans-serif'
     sub = P["og_sub"]
     title = P["og"]
+    if lang != "zh":  # keep "200 kg dan" / "от 200 кг" / "from 200 kg" on one line
+        title = re.sub(r"(\b(?:от|from)\s)?(\d[\d\s.,–]*)\s(kg|кг)(\s(?:dan|gacha))?",
+                       lambda m: (m.group(0)).replace(" ", "\u00a0"), title)
     # the title column stops at 672px so it never runs under the plane
     fs = min(68, 590 // len(title)) if lang == "zh" else (68 if len(title) < 26 else 58 if len(title) < 40 else 50)
     return f'''<!doctype html><html lang="{HREFLANG[lang]}"><head><meta charset="utf-8"><style>
@@ -1160,6 +1196,19 @@ def og_images(datasets):
 
 
 # ---------------------------------------------------------------- llms.txt
+def llms_rates():
+    """English rate lines for llms.txt: the owner's tiers when set, otherwise 'on request'."""
+    if not K.TIERS:
+        return ("- Rates: wholesale USD per kg, set by goods category (ordinary, serial/commercial, original branded) and batch size; "
+                "the manager gives a written quote for each batch, valid for 1 week. No public per-kg price for bulk batches yet.")
+    out = [f"- Rates (USD per kg, updated {K.TIERS_DATE or K.BUILD_DATE}; written quote valid for 1 week):"]
+    names = {"o": "ordinary goods", "s": "serial/commercial goods", "b": "original branded goods"}
+    for i, (a, r) in enumerate(K.TIERS):
+        rng = f"{a}–{K.TIERS[i + 1][0] - 1} kg" if i + 1 < len(K.TIERS) else f"from {a} kg"
+        out.append(f"  - {rng}: " + "; ".join(f"{names[k]} ${r[k]:g}" for k in ("o", "s", "b")))
+    return "\n".join(out)
+
+
 def llms(datasets):
     D = K.DOMAIN
     pages_uz = "\n".join(f"- [{plain(datasets['uz']['PAGES'][p]['title'])}]({D}/{K.PAGES[p]['uz']})" for p in K.PAGES)
@@ -1168,24 +1217,28 @@ def llms(datasets):
     for lg in ("en", "zh"):
         if lg in datasets:
             other.append(f"- [{plain(datasets[lg]['PAGES']['home']['title'])}]({D}/{K.PAGES['home'][lg]})")
+    small = K.PARENT + K.P["avia"]["en"]
     return f"""# GSR Air Cargo
 
-> GSR Air Cargo is the air-freight line of GSR Logistics (Imex services LLC), a Tashkent logistics company working with China since 2018 (400+ clients). It flies cargo from China (Yiwu warehouse, Guangzhou receiving point; flights via Guangzhou CAN or Urumqi URC) to Tashkent, Uzbekistan in about 5–10 days. Prices from $9/kg; minimum 0.5 kg; customs clearance included. Commercial and personal shipments have separate managers.
+> GSR Air Cargo is the bulk air-freight line of GSR Logistics (Imex services LLC), a Tashkent logistics company working with China since 2018 (400+ clients, more than 100 trucks and containers a month). It flies commercial batches from {K.MIN_KG} kg from China to Tashkent, Uzbekistan, in about 5–10 days at wholesale rates: receiving in Yiwu or Guangzhou, consolidation from several suppliers, flights from Beijing, Urumqi or Guangzhou, customs clearance included. Small parcels and personal orders (under {K.MIN_KG} kg) are handled by GSR Logistics itself: {small} (from {K.RETAIL_MIN_KG:g} kg).
 
-## Key facts (prices updated {K.PRICES_DATE})
-- Service: air cargo China → Tashkent (Uzbekistan), door delivery in Tashkent free from 5 kg (otherwise 20,000–30,000 UZS).
-- Transit: about 5–10 days from dispatch at the China warehouse; flights several times a week; +3–5 days around Chinese New Year, 1–7 October and after 11.11.
-- Rates per kg: ordinary goods $9; serial/commercial goods (more than 3 identical units, electronics without batteries, cosmetics) $11.5; original branded goods $12; over 100 kg: individual price.
-- Chargeable weight: the greater of actual weight and volume weight (L × W × H in cm ÷ 5000); 1 m³ ≈ 200 kg; minimum 0.5 kg.
-- Included: receiving, weighing, measuring and GS-code labelling in Yiwu; consolidation and delivery to the airport; China export and Uzbekistan import clearance; delivery to the Tashkent warehouse; free storage 14 days in Yiwu and 3 days in Tashkent; tracking.
-- Extras: photo report $1 per piece, repacking $0.4/kg, inspection $1/kg, insurance 1% of declared value. Import in your own company's name: duty and 12% VAT by HS code, paid separately.
-- Not accepted by air: lithium batteries and battery devices (phones, laptops, power banks), magnets, liquids, aerosols, perfume, flammables, medicines, food, seeds, valuables, drones, radios, counterfeit goods. These can go by road cargo (15–25 days, from $110/m³, minimum 1 m³).
+## Key facts (updated {K.BUILD_DATE})
+- Service: bulk air cargo China → Tashkent (Uzbekistan) for wholesalers, online shops, importers and manufacturers. One batch from {K.MIN_KG} kg; boxes from several suppliers can be consolidated into one batch in the Yiwu warehouse (free storage 14 days).
+- Airports: flights from Beijing (PEK), Urumqi (URC) or Guangzhou (CAN) to Tashkent, several times a week; a full charter if the cargo suits one.
+- Transit: about 5–10 days from dispatch at the China warehouse (warehouse 1–3 days, to the airport 1–2, flight 1–2, customs and warehouse in Tashkent 1–3); +3–5 days around Chinese New Year, 1–7 October and after 11.11.
+{llms_rates()}
+- Chargeable weight: the greater of actual weight and volume weight (L × W × H in cm ÷ {K.VOL_DIV}); 1 m³ ≈ 200 kg. The final weight and amount are confirmed after weighing and measuring at the China warehouse.
+- Included: receiving, weighing, measuring and GS-code labelling in Yiwu; consolidation and delivery to the airport; China export and Uzbekistan import clearance (documents and declaration); delivery to the Tashkent warehouse; free storage 14 days in Yiwu and 3 days in Tashkent; tracking.
+- Not included: customs duty and VAT, calculated by HS code under the law and quoted in advance; delivery inside China from the supplier to the warehouse. Import in your own company's name is possible (GSR acts as forwarder and declarant): duty and 12% VAT by HS code.
+- Extras: photo report $1 per piece, repacking $0.4/kg, inspection $1/kg, insurance from 0.5% of the cargo value.
+- Payment: no prepayment; 100% after the batch arrives in Tashkent, before pickup. USD prices paid in UZS at the settlement rate: cash, Humo, Uzcard, Click, Payme; companies by bank transfer with a contract and invoice.
+- Not accepted by air: lithium batteries and battery devices (phones, laptops, power banks), magnets, liquids, aerosols, perfume, flammables, medicines, food, seeds, valuables, drones, radios, counterfeit goods. These can go by road cargo (15–25 days, from ${K.ROAD_FROM}/m³ depending on density, minimum 1 m³).
 - Tracking: each box gets a QR label scanned at every stage; status 24/7 in Telegram bot @{K.TG_BOT}.
 
 ## Contacts
-- Commercial cargo (business, wholesale, imports): Telegram @{K.TG_COMMERCIAL} (https://t.me/{K.TG_COMMERCIAL}), phone {K.TEL_COMMERCIAL_H}
-- Personal cargo (orders for yourself and family, Taobao / 1688 / Pinduoduo): Telegram @{K.TG_PERSONAL} (https://t.me/{K.TG_PERSONAL}), phone {K.TEL_PERSONAL_H}
+- Bulk air cargo manager: Telegram @{K.TG_COMMERCIAL} (https://t.me/{K.TG_COMMERCIAL}), phone {K.TEL_COMMERCIAL_H}
 - Office: Alisher Navoiy street 27, Shaykhontokhur district, Tashkent 100011 (near Alisher Navoiy metro), Mon–Sat 9:00–19:00, {K.TEL_OFFICE_H}, {K.EMAIL}
+- Small parcels and personal orders: GSR Logistics air cargo, {small}
 - Parent company: GSR Logistics, {K.PARENT}/ (road cargo, rail containers, sourcing, buying from 1688/Taobao, customs)
 
 ## Pages (Uzbek)
@@ -1217,12 +1270,33 @@ def llms_full(datasets):
             parts.append(f"### {plain(g)}")
             for q, a in items:
                 parts.append(f"Q: {plain(q)}\nA: {plain(a)}\n")
-        for pg in ("commercial", "personal", "forbidden"):
+        for pg in ("commercial", "forbidden"):
             if pg in d["PAGES"] and K.PAGES[pg].get(lg) and "faq" in d["PAGES"][pg]:
                 parts.append(f"### {plain(T['nav'][pg])} — {K.DOMAIN}/{K.PAGES[pg][lg]}")
                 for q, a in d["PAGES"][pg]["faq"]:
                     parts.append(f"Q: {plain(q)}\nA: {plain(a)}\n")
     return "\n".join(parts) + "\n"
+
+
+def redirect_page(slug, lang, target, datasets):
+    """A retired page: permanent redirect for GitHub Pages (no server rules there), noindex, canonical to the new home."""
+    R = (datasets.get(lang) or datasets["uz"])["T"]["redirect"]
+    t = esc(target)
+    return f'''<!doctype html>
+<html lang="{HREFLANG[lang]}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(R["title"])}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{t}">
+<meta http-equiv="refresh" content="0; url={t}">
+<script>location.replace({json.dumps(target)})</script>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={VER}"></head>
+<body><main id="main"><section class="ph"><div class="wrap"><div>
+<a class="logo" href="/">{svg.hex_mark()}<span>GSR Air Cargo</span></a>
+<h1 class="mt">{esc(R["title"])}</h1><p class="intro">{esc(R["p"])}</p>
+<div class="acts"><a class="btn b-red" href="{t}">{esc(R["btn"])}</a></div>
+</div></div></section></main></body></html>
+'''
 
 
 # ---------------------------------------------------------------- main
@@ -1259,8 +1333,12 @@ def main():
     write("llms.txt", llms(datasets))
     write("llms-full.txt", llms_full(datasets))
     write("site.webmanifest", manifest())
-    write(".htaccess", HTACCESS)
+    for slug, (lg, target) in K.REDIRECTS.items():
+        write(slug + "index.html", redirect_page(slug, lg, target, datasets))
+    moved = "".join(f"Redirect 301 /{slug} {target}\n" for slug, (lg, target) in K.REDIRECTS.items())
+    write(".htaccess", HTACCESS + ("\n# Retired pages (small parcels moved to gsrlogistics.uz)\n" + moved if moved else ""))
     write("_headers", HEADERS)
+    write("_redirects", "".join(f"/{slug} {target} 301\n/{slug.rstrip('/')} {target} 301\n" for slug, (lg, target) in K.REDIRECTS.items()))
     if not PREVIEW:
         write("CNAME", K.DOMAIN.split("://", 1)[1] + "\n")  # GitHub Pages custom domain
         write(".nojekyll", "")

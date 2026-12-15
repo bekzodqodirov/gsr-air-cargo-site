@@ -1,27 +1,38 @@
 """Single source of truth for the GSR Air Cargo site.
 
 Change DOMAIN here and run build.py again if the site moves to another address.
-All facts below come from gsrlogistics.uz (prices dated 2026-09-08) and from the owner (manager contacts, 2026-12-09).
+All facts below come from gsrlogistics.uz and from the owner.
+2026-12-15: the owner turned this site into bulk air cargo only: batches from 200 kg.
+Small parcels and personal orders stay on gsrlogistics.uz (its air cargo page takes 0.5 kg and up).
 """
 
 DOMAIN = "https://avia.gsrlogistics.uz"   # no trailing slash
 PARENT = "https://gsrlogistics.uz"
 PARENT_ORG_ID = "https://gsrlogistics.uz/#organization"
-BUILD_DATE = "2026-12-09"
-PRICES_DATE = "2026-09-08"
+BUILD_DATE = "2026-12-15"
 
-# Air tariffs, USD per kg (gsrlogistics.uz /xizmatlar/avia-kargo/)
-RATES = {"o": 9.0, "s": 11.5, "b": 12.0}
-MIN_KG = 0.5
-VOL_DIV = 5000
+# Bulk air cargo (owner, 2026-12-15): one batch from MIN_KG.
+MIN_KG = 200
+VOL_DIV = 5000          # volume weight = L x W x H (cm) / 5000, as on gsrlogistics.uz
 
-# Managers (from the owner, 2026-12-09; both Telegram handles checked on t.me)
+# Wholesale USD-per-kg rates for batches from MIN_KG, by goods category
+# (o = ordinary, s = serial/commercial, b = branded). Only the owner sets these.
+# Format: [(from_kg, {"o": rate, "s": rate, "b": rate}), ...] sorted by from_kg; the first from_kg must be MIN_KG.
+# Empty list = the site says "price on request" and the calculator shows chargeable weight only.
+TIERS = []
+TIERS_DATE = None       # "YYYY-MM-DD" when TIERS were confirmed by the owner
+
+# Retail air cargo on the parent site (small parcels go there): gsrlogistics.uz /xizmatlar/avia-kargo/, checked 2026-12-15
+RETAIL_MIN_KG = 0.5
+RETAIL_FROM = 9         # USD/kg, ordinary goods
+# Road cargo on the parent site (gsrlogistics.uz /narxlar/, updated 2026-12-10): from 130 USD/m3, minimum 1 m3, 15-25 days
+ROAD_FROM = 130
+
+# Manager for bulk (commercial) air cargo (from the owner, 2026-12-09; Telegram handle checked on t.me).
+# The personal-cargo manager (@Abduvakhabovvv) left the site on 2026-12-15 with the small-parcel pages.
 TG_COMMERCIAL = "DirerctorNFgroup"
 TEL_COMMERCIAL = "+998971405555"
 TEL_COMMERCIAL_H = "+998 97 140 55 55"
-TG_PERSONAL = "Abduvakhabovvv"
-TEL_PERSONAL = "+998993976106"
-TEL_PERSONAL_H = "+998 99 397 61 06"
 
 # Company / office (gsrlogistics.uz /aloqa/)
 TEL_OFFICE = "+998950183333"
@@ -61,11 +72,16 @@ LANGS = ["uz", "ru", "en", "zh"]
 PAGES = {
     "home":       {"uz": "",                     "ru": "ru/",                       "en": "en/", "zh": "zh/"},
     "commercial": {"uz": "tijorat-yuklari/",     "ru": "ru/kommercheskie-gruzy/",   "en": None, "zh": None},
-    "personal":   {"uz": "shaxsiy-yuklar/",      "ru": "ru/lichnye-posylki/",       "en": None, "zh": None},
     "prices":     {"uz": "narxlar/",             "ru": "ru/ceny/",                  "en": None, "zh": None},
     "forbidden":  {"uz": "taqiqlangan-yuklar/",  "ru": "ru/zapreshchennye-gruzy/",  "en": None, "zh": None},
     "faq":        {"uz": "savollar/",            "ru": "ru/voprosy/",               "en": None, "zh": None},
     "contacts":   {"uz": "aloqa/",               "ru": "ru/kontakty/",              "en": None, "zh": None},
     "yiwu":       {"uz": "ivu-toshkent/",        "ru": "ru/iu-tashkent/",           "en": None, "zh": None},
     "guangzhou":  {"uz": "guanchjou-toshkent/",  "ru": "ru/guanchzhou-tashkent/",   "en": None, "zh": None},
+}
+
+# Retired pages -> where they now point (small parcels live on the parent site). Built as redirect stubs.
+REDIRECTS = {
+    "shaxsiy-yuklar/":    ("uz", PARENT + P["avia"]["uz"]),
+    "ru/lichnye-posylki/": ("ru", PARENT + P["avia"]["ru"]),
 }

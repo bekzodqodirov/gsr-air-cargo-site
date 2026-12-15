@@ -34,3 +34,7 @@ AddType font/woff2 .woff2
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml application/manifest+json
 </IfModule>
+
+# Retired pages (small parcels moved to gsrlogistics.uz)
+Redirect 301 /shaxsiy-yuklar/ https://gsrlogistics.uz/xizmatlar/avia-kargo/
+Redirect 301 /ru/lichnye-posylki/ https://gsrlogistics.uz/ru/uslugi/avia-kargo/

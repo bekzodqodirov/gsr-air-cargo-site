@@ -473,3 +473,14 @@ html[lang|=zh] body{line-height:1.65}
 x-nw{white-space:nowrap}
 html[lang|=zh] h1,html[lang|=zh] h2{word-break:keep-all;overflow-wrap:anywhere}
 html[lang|=zh] h1 .g{display:block}
+/* 2026-12-15: bulk-only layout (one big offer card, one small card that sends small parcels to gsrlogistics.uz) */
+.duo-x{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start}
+.aud.sm{background:var(--bg2);gap:18px}
+.aud.sm h3{font-size:clamp(1.3rem,.6vw + 1.05rem,1.7rem)}
+.aud.sm .lead{font-size:15px}
+.aud.sm .aico{width:48px;height:48px;border-radius:14px}
+.aud.sm .acts{margin-top:4px}
+.hsmall{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.hsmall a{color:var(--ink2);font-weight:500;text-underline-offset:3px}
+.tip a{color:#fff;text-underline-offset:3px}
+@media (max-width:860px){.duo-x{grid-template-columns:minmax(0,1fr)}}

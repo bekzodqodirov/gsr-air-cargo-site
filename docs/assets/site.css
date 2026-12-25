@@ -208,6 +208,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .tbl td span{display:block;font-size:14px;color:var(--mut);margin-top:3px;max-width:52ch}
 .tbl .p{text-align:right;white-space:nowrap;font-weight:700;font-size:1.45rem;letter-spacing:-.02em}
 .tbl .p small{font-size:.6em;font-weight:500;color:var(--mut);letter-spacing:0}
+.tbl .p .more.ask{font-size:16px;letter-spacing:0;color:var(--acct)}
+.tbl .p .more.ask:hover,.tbl .p .more.ask:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .tbl th.p{font-size:14px;font-weight:500;letter-spacing:0}
 .tbl tr.hl td{background:linear-gradient(90deg,transparent,var(--accs) 30%,var(--accs) 70%,transparent)}
 

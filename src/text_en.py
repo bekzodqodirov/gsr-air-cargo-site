@@ -29,6 +29,8 @@ T = {
                     ("Serial (commercial) goods", "More than 3 identical units, electronics without batteries, dry cosmetics", "s"),
                     ("Branded goods", "Original, boxed and with tags", "b")],
            "ask": "on request", "unit": "USD/kg",
+           "ask_link": "get a price",
+           "ask_msg": "Hello! I'm writing from the GSR Air Cargo website. I'd like an air freight price for: {cat}. Goods, weight and volume: ",
            "rng": "{a}–{b} kg", "from": "from {a} kg", "from_rate": "from ${r}/kg",
            "min_l": "Minimum batch", "min_v": "200 kg", "vol_l": "Chargeable weight", "vol_v": "÷ 5,000", "eta_l": "Transit", "eta_v": "5–10 days",
            "note": "Chargeable weight is the greater of actual weight and volume weight (length × width × height in cm ÷ 5,000); for air freight 1 m³ ≈ 200 kg. One batch is at least 200 kg. A written quote is valid for 1 week; the final amount is confirmed after weighing and measuring at the warehouse in China.",

@@ -470,6 +470,8 @@ html[lang|=zh] body{line-height:1.65}
 .bot h3{overflow-wrap:anywhere}
 @media (max-width:520px){.bot{grid-template-columns:minmax(0,1fr)}.ring{width:64px;height:64px;font-size:17px}}
 .cmp .ck{margin-bottom:18px}
+.cmp .more{display:flex;width:fit-content;white-space:normal}
+.cmp .more+.more{margin-top:10px}
 x-nw{white-space:nowrap}
 html[lang|=zh] h1,html[lang|=zh] h2{word-break:keep-all;overflow-wrap:anywhere}
 html[lang|=zh] h1 .g{display:block}

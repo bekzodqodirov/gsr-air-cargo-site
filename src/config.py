@@ -8,6 +8,9 @@ Small parcels and personal orders stay on gsrlogistics.uz (its air cargo page ta
 
 DOMAIN = "https://avia.gsrlogistics.uz"   # no trailing slash
 PARENT = "https://gsrlogistics.uz"
+# GSR FTL: full trucks and full containers from China (sister site, live since 2026-12-25)
+FTL = "https://ftl.gsrlogistics.uz"
+FTL_P = {"uz": "/", "ru": "/ru/", "en": "/en/", "zh": "/zh/"}
 PARENT_ORG_ID = "https://gsrlogistics.uz/#organization"
 BUILD_DATE = "2026-12-15"
 

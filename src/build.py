@@ -328,8 +328,9 @@ def footer(c):
         if k == "home":
             continue
         pages.append(f'<li><a href="{c.nav_href(k)}">{T["nav"][k]}</a></li>')
-    parent = "".join(f'<li><a href="{K.PARENT}{K.P[k][c.lang if c.lang in ("uz", "ru", "en") else "en"]}">{lab}</a></li>'
-                     for k, lab in F["parent"])
+    parent = (f'<li><a href="{K.FTL}{K.FTL_P[c.lang]}">{F["ftl"]}</a></li>' +
+              "".join(f'<li><a href="{K.PARENT}{K.P[k][c.lang if c.lang in ("uz", "ru", "en") else "en"]}">{lab}</a></li>'
+                      for k, lab in F["parent"]))
     contacts = (f'<li>{T["mgr_short"]}{c.co}<a href="https://t.me/{K.TG_COMMERCIAL}" target="_blank" rel="noopener">@{K.TG_COMMERCIAL}</a></li>'
                 f'<li><a href="tel:{K.TEL_COMMERCIAL}">{K.TEL_COMMERCIAL_H}</a></li>'
                 f'<li>{T["office_l"]}{c.co}<a href="tel:{K.TEL_OFFICE}">{K.TEL_OFFICE_H}</a></li>'
@@ -504,7 +505,8 @@ def compare_section(c, cls=""):
     return band(sh(M["eb"], M["h"], M["intro"], hid="cmp-h") +
                 f'<div class="cmp"><div class="on"><h3>{ic("plane")}{a[0]}</h3><p class="big">{a[1]} <small>{a[2]}</small></p>{ck(a[3])}</div>'
                 f'<div><h3>{ic("truck")}{b[0]}</h3><p class="big">{b[1]} <small>{b[2]}</small></p>{ck(b[3])}'
-                f'<a class="more" href="{K.PARENT}{K.P["avto"][lang]}">{M["link"]}</a></div></div>', cls, "compare", "cmp-h")
+                f'<a class="more" href="{K.PARENT}{K.P["avto"][lang]}">{M["link"]}</a>'
+                f'<a class="more" href="{K.FTL}{K.FTL_P[c.lang]}">{M["link_ftl"]}</a></div></div>', cls, "compare", "cmp-h")
 
 
 def nog_grid(items):
@@ -1239,6 +1241,7 @@ def llms(datasets):
 - Bulk air cargo manager: Telegram @{K.TG_COMMERCIAL} (https://t.me/{K.TG_COMMERCIAL}), phone {K.TEL_COMMERCIAL_H}
 - Office: Alisher Navoiy street 27, Shaykhontokhur district, Tashkent 100011 (near Alisher Navoiy metro), Mon–Sat 9:00–19:00, {K.TEL_OFFICE_H}, {K.EMAIL}
 - Small parcels and personal orders: GSR Logistics air cargo, {small}
+- Full trucks and full containers from China: GSR FTL, {K.FTL}/ (a truck up to 150 m³ and 29 t, containers 20GP/40GP/40HQ/45HQ, payment after arrival)
 - Parent company: GSR Logistics, {K.PARENT}/ (road cargo, rail containers, sourcing, buying from 1688/Taobao, customs)
 
 ## Pages (Uzbek)

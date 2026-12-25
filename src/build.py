@@ -264,8 +264,9 @@ def tariff_table(c, hl=None):
         cls = ' class="hl"' if hl == i else ""
         if K.TIERS:
             cells = "".join(f'<td class="p">{rate_html(c, r[k])}</td>' for _, r in K.TIERS)
-        else:
-            cells = f'<td class="p"><small>{TT["ask"]}</small></td>'
+        else:   # prices on request (owner, 2026-12-25): the cell asks the manager, with this goods type filled in
+            cells = (f'<td class="p"><a class="more ask" href="{esc(c.tg(TT["ask_msg"].format(cat=name)))}" target="_blank" '
+                     f'rel="noopener">{TT["ask_link"]}</a></td>')
         body.append(f'<tr{cls}><td><b>{name}</b><span>{sub}</span></td>{cells}</tr>')
     if K.TIERS and len(K.TIERS) > 1:
         heads = "".join(f'<th scope="col" class="p">{h}</th>' for h in tier_labels(c))

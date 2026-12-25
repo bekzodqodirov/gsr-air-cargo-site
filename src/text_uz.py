@@ -30,6 +30,8 @@ T = {
                     ("Seriyali (tijorat) tovar", "Bir xil tovar 3 donadan ortiq, batareyasiz elektronika, quruq kosmetika", "s"),
                     ("Brend tovar", "Original, qutisi va yorlig'i bilan", "b")],
            "ask": "so'rov bo'yicha", "unit": "$/kg",
+           "ask_link": "narxni so'rash",
+           "ask_msg": "Assalomu alaykum! GSR Air Cargo saytidan yozyapman. «{cat}» uchun avia narxini bilmoqchiman. Tovar, og'irlik va hajm: ",
            "rng": "{a}–{b} kg", "from": "{a} kg dan", "from_rate": "{r} $/kg dan",
            "min_l": "Minimal partiya", "min_v": "200 kg", "vol_l": "Hisob vazni", "vol_v": "÷ 5 000", "eta_l": "Muddat", "eta_v": "5–10 kun",
            "note": "Hisob vazni: haqiqiy vazn yoki hajmiy vazn (uzunlik × eni × balandligi, sm ÷ 5 000), qaysi biri katta bo'lsa; avia uchun 1 m³ ≈ 200 kg. Bitta partiya kamida 200 kg. Yozma narx taklifi 1 hafta amal qiladi; yakuniy summa yuk Xitoy omborida tortib-o'lchangandan keyin tasdiqlanadi.",
